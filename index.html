@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<title>Zippo Lighter</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icon180-v8.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icon167-v8.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icon152-v8.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icon120-v8.png">
+<link rel="icon" sizes="512x512" href="icon512-v8.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Arial,sans-serif;color:#fff;touch-action:none}
+#stage{position:fixed;inset:0;background:#000;overflow:hidden}
+.layer{position:absolute;pointer-events:none}
+#flameImg,#sparkImg{left:0;width:320px;height:292px;display:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 5%);mask-image:linear-gradient(to bottom,transparent,#000 5%)}
+#grillGroup{left:0;width:320px;height:480px;z-index:1}
+#wheelGroup{left:0;width:320px;height:480px;z-index:4}
+#bodyImg{z-index:2}
+#flameImg{z-index:3}
+#sparkImg{z-index:6}
+#engraveMain{z-index:7}
+#grillImg,#flintArea{left:0;top:0;width:320px;height:480px;display:none}
+#wheelImg{left:188px;top:206px;width:59px;height:59px;display:none;will-change:transform;transform-origin:50.31% 50.22%}
+#bodyImg{left:57px;width:206px;height:195px;border-radius:12px}
+#lidScene{left:57px;width:206px;height:130px;z-index:5}
+#lidWrap{position:absolute;inset:0;transform-origin:7px 122px;will-change:transform}
+#lidImg{width:206px;height:130px;display:block}
+#engraveMain{position:absolute;left:77px;width:166px;text-align:center;pointer-events:none;white-space:pre-wrap;word-break:break-word;line-height:1.15}
+.iconbtn{position:fixed;width:44px;height:44px;background:none;border:0;padding:8px;cursor:pointer;z-index:30}
+.iconbtn img{width:28px;height:28px;display:block;pointer-events:none}
+.iconbtn:active img{transform:scale(.86);filter:brightness(1.6)}
+#lockBtn{left:2px;top:calc(env(safe-area-inset-top,0px) + 6px)}
+#microBtn{right:2px;top:calc(env(safe-area-inset-top,0px) + 6px)}
+#collectionBtn{left:2px;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}
+#splash{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center;transition:opacity .45s}
+#splash img{width:100%;height:100%;object-fit:cover}
+.screen{position:fixed;inset:0;background:#000;z-index:50;display:flex;flex-direction:column;opacity:0;transform:translateY(14px);visibility:hidden;pointer-events:none;transition:opacity .26s ease,transform .26s ease,visibility 0s linear .26s}
+.screen.on{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .26s ease,transform .26s ease}
+.navbar{height:calc(env(safe-area-inset-top,0px) + 44px);padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#3a3a3a,#111 50%,#000);border-bottom:1px solid #444;flex:none}
+.navbar .title{font-weight:bold;font-size:17px;text-shadow:0 -1px 0 #000}
+.navbtn{width:48px;height:44px;background:none;border:0;color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.navbtn img{width:28px;height:28px;pointer-events:none;transform:scaleX(-1)}
+.navbtn:active{filter:brightness(1.7)}
+#previewWrap{flex:1;position:relative;background-repeat:repeat-x;background-size:auto 340px;background-color:#000;overflow:hidden}
+#prevLid{position:absolute;width:206px;height:130px;transition:opacity .18s ease}
+#prevBody{position:absolute;width:206px;height:195px;border-radius:12px;transition:opacity .18s ease}
+#prevName{position:absolute;left:0;right:0;text-align:center;font-weight:bold;font-size:17px;text-shadow:0 1px 2px #000}
+#engraveBox{position:absolute;width:166px;text-align:center;cursor:text;white-space:pre-wrap;word-break:break-word;line-height:1.15;min-height:30px}
+#engraveEdit{position:absolute;width:190px;height:64px;display:none;background:rgba(0,0,0,.55);color:#fff;border:1px solid #888;border-radius:8px;font-size:16px;text-align:center;padding:6px;-webkit-user-select:text;user-select:text}
+#fontBtn{position:absolute;width:44px;height:44px;background:none;border:0;padding:4px;cursor:pointer;display:none}
+#fontBtn img{width:35px;height:32px;pointer-events:none}
+#fontBtn:active img{transform:scale(.88);filter:brightness(1.6)}
+#thumbs{flex:none;height:104px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;background:#0a0a0a var(--colbg) repeat-x;background-size:auto 100%;border-top:1px solid #333;padding:10px 8px;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.thumb{display:inline-block;width:52px;height:82px;margin:0 5px;position:relative;cursor:pointer;border-radius:5px;vertical-align:top}
+.thumb img{position:absolute;left:0;width:52px;pointer-events:none;border-radius:4px}
+.thumb .tl{top:0;height:33px}.thumb .tb{top:33px;height:49px}
+.thumb.sel{outline:2px solid #fff;outline-offset:2px}
+.thumb:active{transform:scale(.94)}
+#dots{flex:none;height:18px;text-align:center;background:#0a0a0a}
+#dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#555;margin:5px 3px}
+#dots span.on{background:#fff}
+#fontPicker{position:absolute;left:0;right:0;bottom:0;background:rgba(20,20,20,.97);border-top:1px solid #555;z-index:60;display:block;max-height:46%;overflow-y:auto;touch-action:pan-y;transform:translateY(102%);visibility:hidden;transition:transform .26s ease,visibility 0s linear .26s}
+#fontPicker.on{transform:none;visibility:visible;transition:transform .26s ease}
+#fontPicker button{display:block;width:100%;padding:13px;background:none;border:0;border-bottom:1px solid #333;color:#fff;font-size:19px;cursor:pointer}
+#fontPicker button:active{background:#333}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 24px);font-size:15px;line-height:1.45}
+.scroll h2{font-size:20px;margin:8px 0}.scroll h1{font-size:22px;margin:14px 0 8px}
+.scroll hr{border:0;height:1px;background:#444;margin:14px 0}
+.scroll a{color:#7db8ff}
+.scroll img.banner{width:calc(100% + 28px);margin-left:-14px;display:block;cursor:pointer}
+#codesScroll img{display:block;margin:0 auto}
+#codesInitial{width:136px}
+#codesImage{width:min(298px,92vw)}
+</style></head><body>
+<div id="stage">
+  <div id="grillGroup" class="layer">
+    <img id="grillImg" class="layer" alt="">
+  </div>
+  <img id="bodyImg" class="layer" alt="">
+  <img id="flameImg" class="layer" alt="">
+  <div id="wheelGroup" class="layer">
+    <img id="wheelImg" class="layer" data-a="assets/flintwheel_circle.webp" alt="">
+    <img id="flintArea" class="layer" data-a="assets/grill_flintarea.webp" alt="">
+  </div>
+  <div id="lidScene" class="layer"><div id="lidWrap"><img id="lidImg" alt=""></div></div>
+  <img id="sparkImg" class="layer" alt="">
+  <div id="engraveMain"></div>
+</div>
+  <button id="lockBtn" class="iconbtn" aria-label="Lock"><img id="lockImg" data-a="assets/lock-icon-off.webp" alt=""></button>
+  <button id="microBtn" class="iconbtn" aria-label="Microphone"><img id="microImg" data-a="assets/micro-icon-off.webp" alt=""></button>
+  <button id="collectionBtn" class="iconbtn" aria-label="Collection"><img data-a="assets/back-icon.webp" alt=""></button>
+
+<div id="collection" class="screen">
+  <div class="navbar"><button class="navbtn" id="colBack" aria-label="Back"><img data-a="assets/back-icon.webp" alt=""></button><div class="title">Collection</div><button class="navbtn" id="gearBtn" aria-label="Settings"><img data-a="assets/gear-icon.webp" alt="" style="width:22px;height:22px"></button></div>
+  <div id="previewWrap">
+    <div id="prevName"></div>
+    <img id="prevLid" alt=""><img id="prevBody" alt="">
+    <div id="engraveBox"></div>
+    <textarea id="engraveEdit" maxlength="60" rows="2"></textarea>
+    <button id="fontBtn" aria-label="Font"><img data-a="assets/font-selection-button.webp" alt=""></button>
+  </div>
+  <div id="thumbs"></div><div id="dots"></div>
+  <div id="fontPicker"></div>
+</div>
+
+<div id="settings" class="screen">
+  <div class="navbar"><button class="navbtn" id="setBack" aria-label="Back"><img data-a="assets/back-icon.webp" alt=""></button><div class="title">Settings</div><div style="width:48px"></div></div>
+  <div class="scroll" id="settingsScroll">
+    <h2>Virtual Zippo Lighter</h2>
+    For Support, email <a href="mailto:zippoiphone@bandsintown.com">zippoiphone@bandsintown.com</a>
+    <hr>
+    <img class="banner" id="codesBanner" data-a="assets/zippo-codes-banner.webp" alt="">
+    <h1>How to:</h1>
+    Open/Close the lighter - Slide your finger quickly across the lid or flick your wrist
+    <br><br>
+    Light the Flame - Flick your finger down across the flint wheel
+    <br><br>
+    Change Lighters - Slide thumbnails at the bottom of the Collection page, tap a thumbnail and press the Back button
+    <br><br>
+    Engrave the Lighter - On the Collection page, select a lighter with an engrave area and tap that area to enter text. Tap outside the engrave area to complete the engraving. You can select the font for the engraving text.
+    <br><br>
+    Blow Out Flame - Watch the truly windproof lighter react when you try to blow it out. Toggle the microphone "on" and blow into the base of the phone. Toggle microphone "off" to turn feature off. Note that volume will be affected when feature is on
+    <br><br>
+    Lock the Lid - Toggle the lock icon at the top left of the main screen to keep the Lid locked open. Ideal for waving your favorite lighter around at concerts.
+    <hr>
+    Zippo and the shape of the Zippo Windproof Lighter are registered trademarks of ZippMark Inc. a subsidiary of Zippo Manufacturing Company.
+    <br><br>
+    Created by Bandsintown
+    <hr>
+    <img class="banner" data-a="assets/bandsintown-app-banner.webp" alt="">
+  </div>
+</div>
+
+<div id="codes" class="screen">
+  <div class="navbar"><button class="navbtn" id="codesBack" aria-label="Back"><img data-a="assets/back-icon.webp" alt=""></button><div class="title">Zippo Codes</div><div style="width:48px"></div></div>
+  <div class="scroll" id="codesScroll">
+    <img id="codesInitial" data-a="assets/zippo-codes-initial.webp" alt="">
+    <img id="codesImage" data-a="assets/zippo-codes-image.webp" alt="">
+  </div>
+</div>
+
+<div id="splash"><img data-a="assets/Default-568h.webp" alt=""></div>
+
+<script src="assets-1.js"></script>
+<script src="assets-2.js"></script>
+<script src="assets-3.js"></script>
+<script src="assets-4.js"></script>
+<script>
+/* transport loader: images = data URIs; mp3 base64 -> Blob URL (never data-URI audio) */
+window.ASSET=function(p){var v=(window.__ASSETS||{})[p];if(!v)return p;
+  if(p.slice(-4)===".mp3"){if(!window.__BLOBS)window.__BLOBS={};
+    if(!window.__BLOBS[p]){var bin=atob(v),buf=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+      window.__BLOBS[p]=URL.createObjectURL(new Blob([buf],{type:"audio/mpeg"}));}
+    return window.__BLOBS[p];}
+  return v;};
+document.querySelectorAll("img[data-a]").forEach(function(im){im.src=window.ASSET(im.getAttribute("data-a"))});
+document.documentElement.style.setProperty("--colbg","url("+window.ASSET("assets/lighter-collection-bg.webp")+")");
+</script>
+<script>
+"use strict";
+const LIGHTERS=[
+ {
+  "id": 1,
+  "file": "001_brushedchrome",
+  "name": "Brushed Chrome",
+  "engrave": true,
+  "cat": 1,
+  "hinge": [
+   8.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 2,
+  "file": "013_biohazard",
+  "name": "Biohazard",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 3,
+  "file": "021_butterfly",
+  "name": "Butterfly",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 4,
+  "file": "022_blueburst",
+  "name": "Blue Burst",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   7.0,
+   121.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 5,
+  "file": "005_rainbow",
+  "name": "Rainbow",
+  "engrave": true,
+  "cat": 1,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#88CAEA",
+  "text": "#121C5D"
+ },
+ {
+  "id": 6,
+  "file": "006_blue",
+  "name": "Classic Blue",
+  "engrave": true,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#76E5F2",
+  "text": "#2C3B38"
+ },
+ {
+  "id": 7,
+  "file": "007_pink",
+  "name": "Classic Pink",
+  "engrave": true,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#EBCEDA",
+  "text": "#741D39"
+ },
+ {
+  "id": 8,
+  "file": "008_red",
+  "name": "Classic Red",
+  "engrave": true,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#FF8080",
+  "text": "#800000"
+ },
+ {
+  "id": 9,
+  "file": "009_clown",
+  "name": "Clown",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 10,
+  "file": "010_usaflag",
+  "name": "USA Flag",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 11,
+  "file": "011_anarchy",
+  "name": "Anarchy",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 12,
+  "file": "012_eightball",
+  "name": "Eight Ball",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 13,
+  "file": "002_chrome",
+  "name": "Chrome",
+  "engrave": true,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 14,
+  "file": "014_ghost",
+  "name": "Ghost",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 15,
+  "file": "015_ace",
+  "name": "Ace of Spade",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 16,
+  "file": "016_shamrock",
+  "name": "Shamrock",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 17,
+  "file": "017_bling",
+  "name": "Bling",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 18,
+  "file": "018_venetian",
+  "name": "Venetian",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 19,
+  "file": "019_guitar",
+  "name": "Guitar",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 20,
+  "file": "020_cross",
+  "name": "Cross",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 21,
+  "file": "024_yinyang",
+  "name": "Ying Yang",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 22,
+  "file": "025_blackace",
+  "name": "Black Ace",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   6.0,
+   124.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 23,
+  "file": "031_bandsintown",
+  "name": "Bandsintown Teal",
+  "engrave": false,
+  "cat": 3,
+  "hinge": [
+   6.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 24,
+  "file": "023_bandsintown",
+  "name": "Bandsintown Black",
+  "engrave": false,
+  "cat": 3,
+  "hinge": [
+   6.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 25,
+  "file": "004_gold",
+  "name": "Gold",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   119.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 26,
+  "file": "003_brushedgold",
+  "name": "Brushed Gold",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   119.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 27,
+  "file": "027_silver1941",
+  "name": "Silver",
+  "engrave": true,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   124.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 28,
+  "file": "028_death",
+  "name": "Death",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 29,
+  "file": "026_peace",
+  "name": "Peace",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   8.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 30,
+  "file": "029_funkycat",
+  "name": "Funky Cat",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 31,
+  "file": "030_rainbowstripe",
+  "name": "Rainbow Stripe",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ }
+];
+const FONTS=[{id:1,name:"AmericanTypewriter",css:"'American Typewriter',Georgia,serif",size:22},
+{id:2,name:"ArialRoundedMTBold",css:"'Arial Rounded MT Bold',Arial,sans-serif",size:22},
+{id:3,name:"Georgia",css:"Georgia,serif",size:22},
+{id:4,name:"Helvetica",css:"Helvetica,Arial,sans-serif",size:22},
+{id:5,name:"Baskerville-Bold",css:"Baskerville,Georgia,serif",size:22},
+{id:6,name:"MarkerFelt-Wide",css:"'Marker Felt','Comic Sans MS',cursive",size:20},
+{id:7,name:"Zapfino",css:"Zapfino,'Snell Roundhand',cursive",size:14}];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem("zippo31_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("zippo31_"+k,JSON.stringify(v))}catch(e){}}};
+let selectedId=store.get("selectedLighterId",1);
+let engraveText=store.get("engraveText","");
+let engraveFontId=store.get("engraveFontId",3);
+let locked=!!store.get("lock",false);
+let microOn=false, lidOpen=false, lit=false, animating=false, blowing=false;
+const lighter=()=>LIGHTERS.find(l=>l.id===selectedId)||LIGHTERS[0];
+const font=()=>FONTS.find(f=>f.id===engraveFontId)||FONTS[2];
+
+/* layout: 320-wide design zoomed 1.28x (body ~82% of screen width),
+   bottom anchored, centred, black extends on top; height cap keeps the
+   flame tip on screen on shorter phones. Buttons live outside the stage
+   (position:fixed) so they stay in their corners at usable size. */
+let DY=0,SCALE=1;
+function layout(){
+  SCALE=Math.min(innerWidth/320*1.28,innerHeight/530);
+  const H=innerHeight/SCALE; DY=Math.max(0,H-480);
+  const set=(el,y)=>{el.style.top=(DY+y)+"px"};
+  ["flameImg","sparkImg","grillGroup","wheelGroup"].forEach(id=>set($(id),0));
+  set($("bodyImg"),285); set($("lidScene"),162);
+  const em=$("engraveMain"); em.style.top=(DY+330)+"px";
+  $("stage").style.transformOrigin="0 0";
+  $("stage").style.width="320px"; $("stage").style.height=(480+DY)+"px";
+  const tx=(innerWidth-320*SCALE)/2;
+  $("stage").style.transform="translate("+tx+"px,0) scale("+SCALE+")";
+}
+addEventListener("resize",layout);
+
+/* audio: native elements, one owner, played unmuted inside the gesture */
+const SND={};
+["open","close","light1","blow","zippo"].forEach(n=>{const a=new Audio(ASSET("assets/snd/"+n+".mp3"));a.preload="auto";SND[n]=a});
+function play(n){try{const a=SND[n];a.currentTime=0;const p=a.play();if(p)p.catch(()=>{})}catch(e){}}
+
+/* flame frame sets (real package frames) */
+const SETS={l000:14,v000:8,v180:6,wmix:7,n015:5,n030:5,n045:5,n060:5,n070:3,p015:5,p030:5,p045:5,p060:5,p070:3,sprk:4};
+const frameURL=(set,i)=>ASSET("assets/"+set+"_"+String(i).padStart(3,"0")+"_"+String(SETS[set]).padStart(3,"0")+".webp");
+const preloaded={};
+function preload(set){if(preloaded[set])return;preloaded[set]=[];for(let i=1;i<=SETS[set];i++){const im=new Image();im.src=frameURL(set,i);if(im.decode)im.decode().catch(()=>{});preloaded[set].push(im)}}
+["l000","v000","wmix","sprk","n015","n030","n045","n060","n070"].forEach(preload);
+let flameSet="v000",flameIdx=1,flameRAF=null,flameLast=0,tiltDeg=0,upsideDown=false,dragTilt=null;
+function showFlame(){
+  const a=$("flameImg");
+  if(!lit){a.style.display="none";return}
+  a.src=frameURL(flameSet,flameIdx);   /* hard cut, single layer, zero ghost */
+  a.style.display="block";
+}
+function flameInterval(){ /* ms per frame: calm 85, blow quickens with intensity */
+  return blowI>0.03?Math.max(42,96-58*blowI):85;
+}
+function flameLoop(ts){
+  if(!lit){flameRAF=null;return}
+  updateBlowSpring(ts);
+  if(flameSet!=="l000")refreshSet(); /* lean/wave/struggle follow intensity live */
+  const iv=flameInterval();
+  if(ts-flameLast>=iv){const steps=Math.min(3,Math.floor((ts-flameLast)/iv));flameLast+=iv*steps;flameIdx=(flameIdx-1+steps)%SETS[flameSet]+1;showFlame()}
+  flameRAF=requestAnimationFrame(flameLoop);
+}
+function startFlameLoop(){stopFlameLoop();flameLast=performance.now();flameRAF=requestAnimationFrame(flameLoop)}
+function stopFlameLoop(){if(flameRAF)cancelAnimationFrame(flameRAF);flameRAF=null}
+/* Blow mapping (intensity 0..1 -> real frame sets, base always rooted x158.5):
+   gentle <.42: lean grows through n015/n030/n045 (same leftward direction
+   as the original wmix wave) combined with phone tilt;
+   medium .42-.62: wmix wave; .62-.80: wmix/n060 streaming; cadence quickens;
+   strong >.80: struggle alternating wmix/n070 (flattened, windproof-rooted);
+   release: underdamped lean spring rebounds slightly past upright, settles. */
+let blowI=0,blowTarget=0,blowLean=0,blowLeanVel=0,blowSpringTs=0,struggleFlip=false,struggleTs=0;
+function updateBlowSpring(ts){
+  if(!blowSpringTs){blowSpringTs=ts;return}
+  let dt=Math.min(0.05,(ts-blowSpringTs)/1000);blowSpringTs=ts;
+  const target=-blowI*72; /* leftward, matching wmix wave direction */
+  while(dt>0){const h=Math.min(dt,1/240);dt-=h;
+    blowLeanVel+=((target-blowLean)*110-blowLeanVel*13)*h; /* zeta~0.62: slight rebound */
+    blowLean+=blowLeanVel*h;
+  }
+  if(Math.abs(blowLean)<0.05&&Math.abs(blowLeanVel)<0.5&&blowI<0.01){blowLean=0;blowLeanVel=0}
+}
+function pickSet(){
+  if(blowI>=0.80){ /* struggling at max: flattened p070 alternating with wave */
+    const now=performance.now();
+    if(now-struggleTs>190){struggleTs=now;struggleFlip=!struggleFlip}
+    return struggleFlip?"n070":"wmix";
+  }
+  if(blowI>=0.62){ /* hard blow: flame streams sideways between wave frames */
+    const now=performance.now();
+    if(now-struggleTs>240){struggleTs=now;struggleFlip=!struggleFlip}
+    return struggleFlip?"n060":"wmix";
+  }
+  if(blowI>=0.42)return "wmix";
+  if(upsideDown&&blowI<0.2)return "v180";
+  const base=dragTilt!==null?dragTilt:tiltDeg;
+  const d=base+blowLean, a=Math.abs(d);
+  if(a<8)return "v000";
+  const s=d>0?"p":"n";
+  return s+(a<22?"015":a<37?"030":a<52?"045":a<65?"060":"070");
+}
+function refreshSet(){if(flameSet==="l000")return; /* growth sequence owns the flame */
+  const s=pickSet();if(s!==flameSet){flameSet=s;flameIdx=1+(flameIdx-1)%SETS[s];preload(s);showFlame()}}
+
+function applyLighter(){
+  const l=lighter();
+  $("bodyImg").src=ASSET("assets/"+l.file+"_b.webp");
+  $("lidImg").src=ASSET("assets/"+l.file+"_l.webp");
+  $("lidWrap").style.transformOrigin=l.hinge[0]+"px "+l.hinge[1]+"px";
+  const em=$("engraveMain"),f=font();
+  em.textContent=l.engrave?engraveText:"";
+  em.style.fontFamily=f.css; em.style.fontSize=f.size+"px";
+  em.style.color=l.text; em.style.textShadow="0 1px 0 "+l.shadow;
+  $("lockImg").src=ASSET("assets/lock-icon-"+(locked?"on":"off")+".webp");
+  $("microImg").src=ASSET("assets/micro-icon-"+(microOn?"on":"off")+".webp");
+}
+/* lid: in-plane rotation up around the bottom-left hinge, as in the original
+   binary (transform.rotation.z; openLighter -> rotateLighter:-150.0,
+   closeLighter -> rotateLighter:0, clamp [-150,0], duration 0.25 speed 2).
+   lidAngle here is the magnitude 0..150; rendered rotate(-lidAngle).
+   The lid flips UP and parks still at -150deg, real lid art, no 3D swing. */
+const LID_OPEN=150;
+let lidAngle=0,lidVel=0,lidRAF=null,lidLastTs=0;
+function renderLid(){
+  $("lidWrap").style.transform="rotate("+(-lidAngle).toFixed(2)+"deg)";
+  updateGrill();
+}
+function lidSpring(ts){
+  let dt=Math.min(0.06,(ts-lidLastTs)/1000||0.016);lidLastTs=ts;
+  const target=lidOpen?LID_OPEN:0;
+  const stiff=lidOpen?900:1400,damp=lidOpen?42:56;
+  while(dt>0){const h=Math.min(dt,1/240);dt-=h;   /* substeps: real-time at any fps */
+    lidVel+=((target-lidAngle)*stiff-lidVel*damp)*h;
+    lidAngle+=lidVel*h;
+    if(lidAngle>158){lidAngle=158;lidVel*=-0.30}      /* park stop, small settle */
+    if(lidAngle<-5){lidAngle=-5;lidVel*=-0.26}        /* snap shut, tiny bounce */
+  }
+  renderLid();
+  if(Math.abs(target-lidAngle)<0.35&&Math.abs(lidVel)<12){
+    lidAngle=target;lidVel=0;lidRAF=null;animating=false;renderLid();return;
+  }
+  lidRAF=requestAnimationFrame(lidSpring);
+}
+function startLidSpring(boost){
+  if(boost)lidVel=Math.max(-1500,Math.min(1500,lidVel+boost));
+  animating=true;
+  if(!lidRAF){lidLastTs=performance.now();lidRAF=requestAnimationFrame(lidSpring)}
+}
+function setLid(open,animate=true,force=false){
+  if(!open&&locked&&lidOpen&&!force)return; /* locked open for concerts */
+  if(open===lidOpen&&!force&&Math.abs(lidAngle-(open?LID_OPEN:0))<1)return;
+  const wasOpen=lidOpen;lidOpen=open;
+  if(open!==wasOpen||force&&animate)play(open?"open":"close");
+  if(!open&&lit)extinguish();
+  if(!animate){lidAngle=open?LID_OPEN:0;lidVel=0;renderLid();return}
+  startLidSpring(open?900:-1100);
+}
+function updateGrill(){
+  /* grill/wheel sit under the lid and are revealed as it rotates up;
+     clip keeps the cam lever from protruding left of the closed lid,
+     releasing over the first 45deg of lid travel (mirrored from Space) */
+  const clip=57*(1-Math.min(lidAngle,45)/45);
+  $("grillGroup").style.clipPath="inset(0 0 0 "+clip.toFixed(1)+"px)";
+  $("wheelGroup").style.clipPath="inset(0 0 0 "+clip.toFixed(1)+"px)";
+  $("grillImg").src=ASSET("assets/grill_noflint.webp");
+  $("grillImg").style.display="block";
+  $("wheelImg").style.display="block";
+  $("flintArea").style.display="block";
+}
+function extinguish(){
+  lit=false;blowing=false;blowI=0;blowTarget=0;blowLean=0;blowLeanVel=0;maxBlowMs=0;stopBlowSound();stopFlameLoop();
+  $("flameImg").style.display="none";$("sparkImg").style.display="none";
+  updateGrill();
+}
+/* flint wheel: real flintwheel_circle at original registration 59x59 (188,206)
+   under the bracket (grill_flintarea), fit against grill_unlit; spins about the
+   measured disc centre with friction decay */
+let wheelAngle=0,wheelVel=0,wheelRAF=null,wheelLastTs=0;
+function renderWheel(){$("wheelImg").style.transform="rotate("+wheelAngle.toFixed(1)+"deg)"}
+function wheelSpin(ts){
+  const dt=Math.min(0.06,(ts-wheelLastTs)/1000||0.016);wheelLastTs=ts;
+  wheelAngle+=wheelVel*dt;
+  wheelVel*=Math.exp(-2.4*dt);
+  renderWheel();
+  if(Math.abs(wheelVel)<25){wheelVel=0;wheelRAF=null;return}
+  wheelRAF=requestAnimationFrame(wheelSpin);
+}
+function spinWheel(vel){
+  wheelVel=Math.max(wheelVel,vel||1500);
+  if(!wheelRAF){wheelLastTs=performance.now();wheelRAF=requestAnimationFrame(wheelSpin)}
+}
+function light(flickVel){
+  if(lidAngle<100||lit)return;
+  play("light1");
+  spinWheel(flickVel||1500);
+  /* sparks while the wheel is at speed, then the l000 growth sequence */
+  const sp=$("sparkImg");let i=1,ticks=0;
+  sp.src=frameURL("sprk",1);sp.style.display="block";
+  const sparkInt=setInterval(()=>{
+    i=i%4+1;ticks++;sp.src=frameURL("sprk",i);
+    if(ticks>=6){clearInterval(sparkInt);sp.style.display="none"}
+  },60);
+  lit=true;flameSet="l000";flameIdx=1;showFlame();updateGrill();
+  setTimeout(()=>{
+    if(!lit)return;
+    let li=1;const grow=setInterval(()=>{
+      if(!lit||flameSet!=="l000"){clearInterval(grow);return}
+      li++;
+      if(li>14){clearInterval(grow);flameSet=pickSet();flameIdx=1;preload(flameSet);showFlame();startFlameLoop()}
+      else{flameIdx=li;showFlame()}
+    },50);
+  },170);
+  ["n015","n030","n045","n060","n070","p015","p030","p045","p060","p070","v180"].forEach((st,j)=>setTimeout(()=>preload(st),400+j*150));
+}
+
+/* gestures on the lighter itself: lid follows the finger, wheel follows the flick */
+let gesture=null;
+const stage=$("stage");
+function stageXY(e){
+  const r=stage.getBoundingClientRect();
+  return {x:(e.clientX-r.left)/SCALE,y:(e.clientY-r.top)/SCALE-DY};
+}
+stage.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button"))return;
+  const pt=stageXY(e);
+  gesture={x0:pt.x,y0:pt.y,x:pt.x,y:pt.y,t:performance.now(),moved:false,
+    mode:null,wasOpen:lidOpen,progress:0,lastT:performance.now(),velX:0,lastY:pt.y};
+});
+stage.addEventListener("pointermove",e=>{
+  if(!gesture)return;
+  const pt=stageXY(e),now=performance.now();
+  const dx=pt.x-gesture.x0,dy=pt.y-gesture.y0;
+  if(now>gesture.lastT)gesture.velX=(pt.x-gesture.x)/(now-gesture.lastT);
+  gesture.x=pt.x;gesture.y=pt.y;gesture.lastT=now;
+  if(Math.abs(dx)+Math.abs(dy)>8)gesture.moved=true;
+  const inLid=gesture.y0>140&&gesture.y0<305&&gesture.x0>30&&gesture.x0<285;
+  const inWheel=gesture.x0>180&&gesture.x0<270&&gesture.y0>180&&gesture.y0<300;
+  if(!gesture.mode&&gesture.moved){
+    if(lidOpen&&!lit&&inWheel&&dy>8&&dy>Math.abs(dx))gesture.mode="wheel";
+    else if(inLid&&Math.abs(dx)>10&&Math.abs(dx)>=Math.abs(dy))gesture.mode="lid";
+    else if(lit&&gesture.y0<292)gesture.mode="tilt";
+  }
+  if(gesture.mode==="lid"){
+    if(lidRAF){cancelAnimationFrame(lidRAF);lidRAF=null}
+    animating=true;
+    gesture.progress=Math.max(0,Math.min(1,Math.abs(dx)/150));
+    let a=gesture.wasOpen?LID_OPEN*(1-gesture.progress):LID_OPEN*gesture.progress;
+    if(gesture.wasOpen&&locked)a=Math.max(126,a); /* lock resists closing */
+    lidAngle=a;lidVel=0;renderLid();
+    if(!gesture.wasOpen&&a>4)requestMotionOnce();
+  }else if(gesture.mode==="wheel"){
+    wheelAngle+=(pt.y-gesture.lastY)*3.4;renderWheel();
+    if(dy>26){light(Math.max(1200,Math.min(2600,dy/Math.max(30,now-gesture.t)*2600)));gesture.mode="done"}
+  }else if(gesture.mode==="tilt"){
+    dragTilt=Math.max(-80,Math.min(80,dx*0.9));refreshSet();
+  }
+  gesture.lastY=pt.y;
+});
+function endGesture(e){
+  if(!gesture)return;
+  const g=gesture;gesture=null;dragTilt=null;if(lit)refreshSet();
+  if(e&&e.target.closest&&e.target.closest("button"))return;
+  const dx=g.x-g.x0,dy=g.y-g.y0,dt=performance.now()-g.t;
+  if(g.mode==="lid"){
+    const flick=Math.abs(g.velX)>0.45;
+    const complete=g.progress>0.32||flick;
+    let targetOpen=complete?!g.wasOpen:g.wasOpen;
+    if(locked&&g.wasOpen)targetOpen=true; /* lock holds it open */
+    if(targetOpen&&!g.wasOpen)requestMotionOnce();
+    lidOpen=g.wasOpen; /* let setLid see the transition */
+    setLid(targetOpen,true,true);
+    return;
+  }
+  if(g.mode==="wheel"||g.mode==="done")return;
+  const inLid=g.y0>140&&g.y0<305&&g.x0>30&&g.x0<285;
+  const inWheel=g.x0>180&&g.x0<270&&g.y0>180&&g.y0<300;
+  const inBody=g.y0>=285&&g.x0>30&&g.x0<285;
+  if(!lidOpen){
+    if(inLid&&(Math.abs(dx)>24||Math.abs(dy)>24||dt<350)){requestMotionOnce();setLid(true)}
+    return;
+  }
+  if(!lit&&inWheel&&(dy>14||dt<350)){light(dy>14?1700:1400);return}
+  if((inLid||inBody)&&(Math.abs(dx)>24||Math.abs(dy)>24||dt<350)){
+    if(!locked)setLid(false);
+  }
+}
+stage.addEventListener("pointerup",endGesture);
+stage.addEventListener("pointercancel",()=>{
+  if(gesture&&gesture.mode==="lid"){lidOpen=gesture.wasOpen;setLid(gesture.wasOpen,true,true)}
+  gesture=null;dragTilt=null;
+});
+document.addEventListener("contextmenu",e=>e.preventDefault());
+
+/* motion: tilt + wrist flick, permission asked once per opening */
+let motionAsked=false,lastShake=0,shakeArmed=true;
+function requestMotionOnce(){
+  if(motionAsked)return;motionAsked=true;
+  try{
+    if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){
+      DeviceMotionEvent.requestPermission().catch(()=>{});
+    }
+  }catch(e){}
+}
+addEventListener("devicemotion",e=>{
+  const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;
+  tiltDeg=Math.atan2(a.x,Math.abs(a.y)+0.001)*180/Math.PI*(a.y>0?1:1);
+  upsideDown=a.y>6;
+  if(lit)refreshSet();
+  const m=Math.sqrt((e.acceleration?.x||0)**2+(e.acceleration?.y||0)**2+(e.acceleration?.z||0)**2);
+  const now=performance.now();
+  if(m>22&&shakeArmed&&now-lastShake>900){
+    shakeArmed=false;lastShake=now;
+    if(lidOpen){if(!locked)setLid(false)}else setLid(true);
+  }
+  if(m<6)shakeArmed=true;
+});
+addEventListener("deviceorientation",e=>{
+  if(e.gamma===null)return;
+  if(!("DeviceMotionEvent" in window)){tiltDeg=e.gamma;upsideDown=Math.abs(e.beta)>140;if(lit)refreshSet()}
+});
+
+/* microphone blow — proportional to the actual blow.
+   Original evidence (binary strings): AVAudioRecorder metering
+   (peakPowerForChannel/average, updateMeters, levelTimer), audioLowPass
+   smoothing, lastBlowTime, blown/blownOut flags, blowWaveAnimation,
+   waveFlameAnimationWithDisplacement:, ZIPPO_BLOW_DRY. So: metered level,
+   low-passed, wave reaction, and a blown-out state exists. Exact original
+   thresholds are not recoverable from strings; the mapping below is ours,
+   declared in SPEC. Settings text: blow into the base of the phone,
+   "truly windproof" reaction, volume affected while mic is on. */
+let micStream=null,micCtx=null,micRAF=null,maxBlowMs=0,blowLevelTs=0,noiseFloorDb=-78,blowSndOn=false;
+
+/* Blow score 0..1 from a frequency spectrum (byte dB data).
+   Blowing into the base mic = strong low-frequency turbulence (20-300Hz)
+   plus broadband hiss, dominating voice band (300-3000Hz). Speech/music
+   have comparatively little sub-300Hz energy, so the low/voice ratio gates
+   them out. Adaptive floor: quiet-room low-band level tracked slowly. */
+function bandDb(freq,sampleRate,fftSize,lo,hi){
+  const binHz=sampleRate/fftSize;
+  let a=Math.max(1,Math.floor(lo/binHz)),b=Math.min(freq.length-1,Math.floor(hi/binHz));
+  let sum=0,n=0;
+  for(let i=a;i<=b;i++){const db=freq[i]/255*70-100; /* analyser default -100..-30dB */
+    sum+=Math.pow(10,db/10);n++}
+  return n?10*Math.log10(sum/n):-100;
+}
+function computeBlowScore(freq,sampleRate,fftSize,adapt){
+  const low=bandDb(freq,sampleRate,fftSize,20,300);
+  const voice=bandDb(freq,sampleRate,fftSize,300,3000);
+  if(adapt&&low<noiseFloorDb+8)noiseFloorDb+=(low-noiseFloorDb)*0.02; /* slow floor track */
+  const above=low-noiseFloorDb;                 /* dB of low turbulence over room */
+  const ratio=low-voice;                        /* blow dominates lows; voice does not */
+  const level=Math.max(0,Math.min(1,(above-9)/30));   /* ~9dB over floor starts, +39dB = full */
+  const gate=Math.max(0,Math.min(1,(ratio+2)/14));    /* voice-like spectra gated down */
+  return Math.pow(level,0.8)*(0.25+0.75*gate);
+}
+
+function updateBlowSound(){
+  const a=SND.blow;
+  if(lit&&blowI>0.12){
+    a.loop=true;
+    a.volume=Math.min(1,0.2+0.8*blowI);
+    a.playbackRate=0.82+0.55*blowI; /* harder blow = faster, louder whoosh */
+    if(!blowSndOn){blowSndOn=true;const pr=a.play();if(pr)pr.catch(()=>{blowSndOn=false})}
+  }else if(blowSndOn&&blowI<0.06)stopBlowSound();
+}
+function stopBlowSound(){
+  blowSndOn=false;const a=SND.blow;a.loop=false;
+  try{a.pause();a.currentTime=0}catch(e){}
+}
+
+/* score 0..1 in (from analyser, or synthetic in tests). Fast attack so the
+   flame answers the puff, natural release so it settles, pulses tracked. */
+function handleBlowLevel(score){
+  const now=performance.now();
+  const dt=blowLevelTs?Math.min(0.1,(now-blowLevelTs)/1000):0.016;
+  blowLevelTs=now;
+  blowTarget=Math.max(0,Math.min(1,score||0));
+  const tau=blowTarget>blowI?0.06:0.24; /* 60ms attack, 240ms release */
+  blowI+=(blowTarget-blowI)*(1-Math.exp(-dt/tau));
+  if(blowI<0.005&&blowTarget<0.005)blowI=0;
+  blowing=blowI>0.05;
+  updateBlowSpring(now);
+  if(!lit){updateBlowSound();return}
+  if(flameSet!=="l000")refreshSet();
+  updateBlowSound();
+  /* blown out only at sustained maximum (original blownOut flag exists;
+     threshold ours): flame struggles (wmix/p070) first, ~1.6s at >88% */
+  if(blowI>0.88){maxBlowMs+=dt*1000;
+    if(maxBlowMs>1600){maxBlowMs=0;play("blow");extinguish();return}
+  }else maxBlowMs=Math.max(0,maxBlowMs-dt*1600);
+}
+
+async function setMicro(on){
+  microOn=on;applyLighter();
+  if(on){
+    try{
+      /* raw mic: AGC/noise-suppression/echo-cancel would eat the blow */
+      micStream=await navigator.mediaDevices.getUserMedia({audio:{
+        echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+      micCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(micCtx.state==="suspended")await micCtx.resume();
+      const src=micCtx.createMediaStreamSource(micStream);
+      const an=micCtx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0.45;
+      src.connect(an);
+      const freq=new Uint8Array(an.frequencyBinCount);
+      noiseFloorDb=-78;blowLevelTs=0;
+      /* prime blow sound inside the toggle gesture for iOS */
+      try{SND.blow.volume=0;const pr=SND.blow.play();if(pr)pr.then(()=>{if(!blowSndOn){SND.blow.pause();SND.blow.currentTime=0}}).catch(()=>{})}catch(e){}
+      const loop=()=>{
+        if(!microOn)return;
+        an.getByteFrequencyData(freq);
+        handleBlowLevel(computeBlowScore(freq,micCtx.sampleRate,an.fftSize,true));
+        micRAF=requestAnimationFrame(loop);
+      };loop();
+    }catch(e){microOn=false;applyLighter()}
+  }else{
+    if(micRAF)cancelAnimationFrame(micRAF);micRAF=null;
+    if(micStream)micStream.getTracks().forEach(t=>t.stop());
+    if(micCtx)micCtx.close().catch(()=>{});
+    micStream=micCtx=null;blowTarget=0;
+    /* let intensity release naturally through the flame loop */
+    const rel=setInterval(()=>{handleBlowLevel(0);
+      if(blowI<=0.01){clearInterval(rel);blowing=false;if(lit)refreshSet()}},33);
+  }
+}
+window.__zippoTest={handleBlowLevel,computeBlowScore,setLid,light,spinWheel,
+  setTilt:d=>{tiltDeg=d;upsideDown=false;if(lit)refreshSet()},
+  blowState:()=>({blowI:+blowI.toFixed(3),blowLean:+blowLean.toFixed(1),
+    interval:flameInterval(),set:flameSet,idx:flameIdx,lit,
+    sndVol:+SND.blow.volume.toFixed(2),sndRate:+SND.blow.playbackRate.toFixed(2),sndOn:blowSndOn}),
+  setAngle:a=>{if(lidRAF){cancelAnimationFrame(lidRAF);lidRAF=null}lidAngle=Math.abs(a);lidOpen=lidAngle>75;animating=false;renderLid()},
+  setWheel:a=>{wheelAngle=a;renderWheel()},
+  state:()=>({lidOpen,lit,locked,microOn,selectedId,flameSet,lidAngle:-Math.round(lidAngle),wheelAngle:Math.round(wheelAngle)}),
+  designs:()=>LIGHTERS.length,select:id=>{selectedId=id;applyLighter();renderLid()}};
+
+/* top buttons */
+$("lockBtn").addEventListener("click",()=>{
+  locked=!locked;store.set("lock",locked);applyLighter();
+  if(locked&&!lidOpen){requestMotionOnce();setLid(true)}
+});
+$("microBtn").addEventListener("click",()=>setMicro(!microOn));
+$("collectionBtn").addEventListener("click",openCollection);
+
+/* collection */
+let previewId=selectedId;
+function buildThumbs(){
+  const t=$("thumbs");t.innerHTML="";
+  LIGHTERS.forEach(l=>{
+    const d=document.createElement("div");d.className="thumb"+(l.id===previewId?" sel":"");d.dataset.id=l.id;
+    d.innerHTML='<img class="tl" src="'+ASSET("assets/"+l.file+"_l.webp")+'" alt=""><img class="tb" src="'+ASSET("assets/"+l.file+"_b.webp")+'" alt="">';
+    d.addEventListener("click",()=>{previewId=l.id;updatePreview();buildThumbs()});
+    t.appendChild(d);
+  });
+  const dots=$("dots");dots.innerHTML="";
+  for(let i=0;i<Math.ceil(LIGHTERS.length/6);i++){const s=document.createElement("span");if(i===Math.floor((previewId-1)/6))s.className="on";dots.appendChild(s)}
+}
+function updatePreview(){
+  const l=LIGHTERS.find(x=>x.id===previewId),wrap=$("previewWrap");
+  
+  const W=wrap.clientWidth,H=wrap.clientHeight;
+  const pw=Math.max(206,Math.min(206*1.28,W-72,(H-96)/325*206)),ps=pw/206;
+  const cx=(W-pw)/2,top=Math.max(44,(H-325*ps)/2);
+  $("prevName").textContent=l.name;$("prevName").style.top=(top-34)+"px";
+  const pl=$("prevLid"),pb=$("prevBody");
+  if(pl.dataset.file!==l.file){pl.dataset.file=l.file;
+    pl.style.opacity="0";pb.style.opacity="0";
+    pl.src=ASSET("assets/"+l.file+"_l.webp");pb.src=ASSET("assets/"+l.file+"_b.webp");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{pl.style.opacity="1";pb.style.opacity="1"}));
+  }
+  pl.style.width=pw+"px";pl.style.height=(130*ps)+"px";
+  pb.style.width=pw+"px";pb.style.height=(195*ps)+"px";
+  pl.style.left=cx+"px";pl.style.top=top+"px";
+  pb.style.left=cx+"px";pb.style.top=(top+123*ps)+"px";
+  const eb=$("engraveBox"),f=font();
+  eb.style.width=(166*ps)+"px";
+  eb.style.left=(cx+20*ps)+"px";eb.style.top=(top+168*ps)+"px";
+  eb.style.display=l.engrave?"block":"none";
+  eb.textContent=engraveText||"Lighter text engraving here";
+  eb.style.fontFamily=f.css;eb.style.fontSize=(f.size*ps)+"px";
+  eb.style.color=engraveText?l.text:"#888";
+  eb.style.textShadow=engraveText?"0 1px 0 "+l.shadow:"none";
+  const fb=$("fontBtn");fb.style.display=l.engrave?"block":"none";
+  fb.style.left=(cx+pw-40)+"px";fb.style.top=(top+(123+150)*ps)+"px";
+  const ee=$("engraveEdit");ee.style.width=(190*ps)+"px";
+  ee.style.left=(cx+8*ps)+"px";ee.style.top=(top+160*ps)+"px";
+}
+function openCollection(){previewId=selectedId;$("collection").classList.add("on");buildThumbs();requestAnimationFrame(updatePreview)}
+$("colBack").addEventListener("click",()=>{
+  selectedId=previewId;store.set("selectedLighterId",selectedId);
+  $("collection").classList.remove("on");$("fontPicker").classList.remove("on");applyLighter();
+});
+$("gearBtn").addEventListener("click",()=>{$("settings").classList.add("on")});
+$("setBack").addEventListener("click",()=>$("settings").classList.remove("on"));
+$("codesBanner").addEventListener("click",()=>$("codes").classList.add("on"));
+$("codesBack").addEventListener("click",()=>$("codes").classList.remove("on"));
+$("engraveBox").addEventListener("click",()=>{
+  const ee=$("engraveEdit");ee.value=engraveText;ee.style.display="block";ee.focus();
+});
+$("engraveEdit").addEventListener("blur",e=>{
+  engraveText=e.target.value.trim();store.set("engraveText",engraveText);
+  e.target.style.display="none";updatePreview();applyLighter();
+});
+$("fontBtn").addEventListener("click",()=>{
+  const fp=$("fontPicker");fp.innerHTML="";
+  FONTS.forEach(f=>{
+    const b=document.createElement("button");b.textContent=f.name;b.style.fontFamily=f.css;
+    b.addEventListener("click",()=>{engraveFontId=f.id;store.set("engraveFontId",f.id);fp.classList.remove("on");updatePreview();applyLighter()});
+    fp.appendChild(b);
+  });
+  fp.classList.toggle("on");
+});
+addEventListener("resize",()=>{if($("collection").classList.contains("on"))updatePreview()});
+
+layout();applyLighter();renderLid();renderWheel();
+setTimeout(()=>{const s=$("splash");s.style.opacity="0";setTimeout(()=>s.remove(),500)},650);
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>

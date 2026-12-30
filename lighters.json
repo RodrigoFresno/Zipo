@@ -1,0 +1,405 @@
+[
+ {
+  "id": 1,
+  "file": "001_brushedchrome",
+  "name": "Brushed Chrome",
+  "engrave": true,
+  "cat": 1,
+  "hinge": [
+   8.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 2,
+  "file": "013_biohazard",
+  "name": "Biohazard",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 3,
+  "file": "021_butterfly",
+  "name": "Butterfly",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 4,
+  "file": "022_blueburst",
+  "name": "Blue Burst",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   7.0,
+   121.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 5,
+  "file": "005_rainbow",
+  "name": "Rainbow",
+  "engrave": true,
+  "cat": 1,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#88CAEA",
+  "text": "#121C5D"
+ },
+ {
+  "id": 6,
+  "file": "006_blue",
+  "name": "Classic Blue",
+  "engrave": true,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#76E5F2",
+  "text": "#2C3B38"
+ },
+ {
+  "id": 7,
+  "file": "007_pink",
+  "name": "Classic Pink",
+  "engrave": true,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#EBCEDA",
+  "text": "#741D39"
+ },
+ {
+  "id": 8,
+  "file": "008_red",
+  "name": "Classic Red",
+  "engrave": true,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#FF8080",
+  "text": "#800000"
+ },
+ {
+  "id": 9,
+  "file": "009_clown",
+  "name": "Clown",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 10,
+  "file": "010_usaflag",
+  "name": "USA Flag",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 11,
+  "file": "011_anarchy",
+  "name": "Anarchy",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 12,
+  "file": "012_eightball",
+  "name": "Eight Ball",
+  "engrave": false,
+  "cat": 1,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 13,
+  "file": "002_chrome",
+  "name": "Chrome",
+  "engrave": true,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 14,
+  "file": "014_ghost",
+  "name": "Ghost",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   6.0,
+   121.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 15,
+  "file": "015_ace",
+  "name": "Ace of Spade",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 16,
+  "file": "016_shamrock",
+  "name": "Shamrock",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 17,
+  "file": "017_bling",
+  "name": "Bling",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 18,
+  "file": "018_venetian",
+  "name": "Venetian",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 19,
+  "file": "019_guitar",
+  "name": "Guitar",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 20,
+  "file": "020_cross",
+  "name": "Cross",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 21,
+  "file": "024_yinyang",
+  "name": "Ying Yang",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 22,
+  "file": "025_blackace",
+  "name": "Black Ace",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   6.0,
+   124.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 23,
+  "file": "031_bandsintown",
+  "name": "Bandsintown Teal",
+  "engrave": false,
+  "cat": 3,
+  "hinge": [
+   6.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 24,
+  "file": "023_bandsintown",
+  "name": "Bandsintown Black",
+  "engrave": false,
+  "cat": 3,
+  "hinge": [
+   6.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 25,
+  "file": "004_gold",
+  "name": "Gold",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   119.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 26,
+  "file": "003_brushedgold",
+  "name": "Brushed Gold",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   119.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 27,
+  "file": "027_silver1941",
+  "name": "Silver",
+  "engrave": true,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   124.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 28,
+  "file": "028_death",
+  "name": "Death",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 29,
+  "file": "026_peace",
+  "name": "Peace",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   8.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 30,
+  "file": "029_funkycat",
+  "name": "Funky Cat",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   123.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 31,
+  "file": "030_rainbowstripe",
+  "name": "Rainbow Stripe",
+  "engrave": false,
+  "cat": 2,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ }
+]
