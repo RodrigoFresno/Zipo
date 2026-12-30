@@ -610,9 +610,26 @@ function layout(){
 addEventListener("resize",layout);
 
 /* audio: native elements, one owner, played unmuted inside the gesture */
+/* real MP3 files (assets/snd/*.mp3), native <audio>: blob/data-URI audio
+   is silent on Rodrigo's iPhone; real files + unmuted unlock is the recipe */
 const SND={};
-["open","close","light1","blow","zippo"].forEach(n=>{const a=new Audio(ASSET("assets/snd/"+n+".mp3"));a.preload="auto";SND[n]=a});
-function play(n){try{const a=SND[n];a.currentTime=0;const p=a.play();if(p)p.catch(()=>{})}catch(e){}}
+["open","close","light1","blow","zippo"].forEach(n=>{const a=new Audio("assets/snd/"+n+".mp3");a.preload="auto";a.muted=false;a.volume=1;SND[n]=a});
+let sndUnlocked=false;
+function unlockSounds(){ /* prime all 5 unmuted inside the first gesture */
+  if(sndUnlocked)return;sndUnlocked=true;
+  Object.values(SND).forEach(a=>{try{
+    const v=a.volume;a.muted=false;a.volume=1;
+    const p=a.play();
+    a.pause();try{a.currentTime=0}catch(e){}
+    a.volume=v;
+    if(p)p.catch(()=>{});
+  }catch(e){}});
+}
+["pointerdown","touchend","click"].forEach(ev=>addEventListener(ev,unlockSounds,{capture:true,passive:true}));
+function play(n){try{const a=SND[n];if(!a)return;a.muted=false;
+  if(n!=="blow")a.volume=1;
+  if(a.readyState>=2){try{a.currentTime=0}catch(e){}}else a.load();
+  const p=a.play();if(p)p.catch(()=>{})}catch(e){}}
 
 /* flame frame sets (real package frames) */
 const SETS={l000:14,v000:8,v180:6,wmix:7,n015:5,n030:5,n045:5,n060:5,n070:3,p015:5,p030:5,p045:5,p060:5,p070:3,sprk:4};
@@ -969,7 +986,7 @@ function handleBlowLevel(score){
 
 async function setMicro(on){
   microOn=on;applyLighter();
-  if(on){
+  if(on){unlockSounds(); /* synchronous, inside the toggle gesture */
     try{
       /* raw mic: AGC/noise-suppression/echo-cancel would eat the blow */
       micStream=await navigator.mediaDevices.getUserMedia({audio:{
@@ -981,8 +998,7 @@ async function setMicro(on){
       src.connect(an);
       const freq=new Uint8Array(an.frequencyBinCount);
       noiseFloorDb=-78;blowLevelTs=0;
-      /* prime blow sound inside the toggle gesture for iOS */
-      try{SND.blow.volume=0;const pr=SND.blow.play();if(pr)pr.then(()=>{if(!blowSndOn){SND.blow.pause();SND.blow.currentTime=0}}).catch(()=>{})}catch(e){}
+      /* blow already primed unmuted by unlockSounds() in the toggle gesture */
       const loop=()=>{
         if(!microOn)return;
         an.getByteFrequencyData(freq);
