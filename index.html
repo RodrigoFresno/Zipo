@@ -34,7 +34,18 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 .iconbtn:active img{transform:scale(.86);filter:brightness(1.6)}
 #lockBtn{left:2px;top:calc(env(safe-area-inset-top,0px) + 6px)}
 #microBtn{right:2px;top:calc(env(safe-area-inset-top,0px) + 6px)}
-#collectionBtn{left:2px;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}
+#collectionBtn{left:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:52px;height:52px;padding:6px 8px;background:rgba(10,10,10,.62);border:1px solid rgba(255,255,255,.28);border-radius:50%}
+#collectionBtn .skinThumb{display:block;position:relative;width:24px;height:38px;margin:0 auto;pointer-events:none;transition:transform .08s}
+#collectionBtn .skinThumb img{position:absolute;left:0;width:24px;height:auto}
+#collectionBtn .skinThumb .stL{top:0}#collectionBtn .skinThumb .stB{top:14px;border-radius:2px}
+#collectionBtn:active .skinThumb{transform:scale(.88);filter:brightness(1.35)}
+#sensorBtn{right:6px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:52px;height:52px;padding:12px;background:rgba(10,10,10,.62);border:1px solid rgba(255,255,255,.28);border-radius:50%}
+#sensorBtn svg{width:28px;height:28px;display:block;pointer-events:none;transition:transform .08s}
+#sensorBtn:active svg{transform:scale(.86);filter:brightness(1.6)}
+#sensorBtn .glyph{fill:none;stroke:#8a8a8a;stroke-width:2.9;stroke-linecap:round;stroke-linejoin:round}
+#sensorBtn .dot{fill:#8a8a8a;stroke:none}
+#sensorBtn.on .glyph{stroke:#fff}#sensorBtn.on .dot{fill:#fff}
+#sensorBtn.denied{opacity:.38}
 #splash{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center;transition:opacity .45s}
 #splash img{width:100%;height:100%;object-fit:cover}
 .screen{position:fixed;inset:0;background:#000;z-index:50;display:flex;flex-direction:column;opacity:0;transform:translateY(14px);visibility:hidden;pointer-events:none;transition:opacity .26s ease,transform .26s ease,visibility 0s linear .26s}
@@ -91,7 +102,8 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 </div>
   <button id="lockBtn" class="iconbtn" aria-label="Lock"><img id="lockImg" data-a="assets/lock-icon-off.webp" alt=""></button>
   <button id="microBtn" class="iconbtn" aria-label="Microphone"><img id="microImg" data-a="assets/micro-icon-off.webp" alt=""></button>
-  <button id="collectionBtn" class="iconbtn" aria-label="Collection"><img data-a="assets/back-icon.webp" alt=""></button>
+  <button id="collectionBtn" class="iconbtn" aria-label="Collection — trocar skin"><span class="skinThumb"><img class="stL" id="skinThumbLid" alt=""><img class="stB" id="skinThumbBody" alt=""></span></button>
+  <button id="sensorBtn" class="iconbtn" aria-label="Ativar sensor de movimento" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="glyph" x="11" y="5" width="10" height="22" rx="2.5"/><line class="glyph" x1="14.5" y1="23.8" x2="17.5" y2="23.8"/><path class="glyph" d="M6.5 10.5a9 9 0 0 0 0 11"/><path class="glyph" d="M25.5 10.5a9 9 0 0 1 0 11"/><circle class="dot" cx="16" cy="8.6" r="1.15"/></svg></button>
 
 <div id="collection" class="screen">
   <div class="navbar"><button class="navbtn" id="colBack" aria-label="Back"><img data-a="assets/back-icon.webp" alt=""></button><div class="title">Collection</div><button class="navbtn" id="gearBtn" aria-label="Settings"><img data-a="assets/gear-icon.webp" alt="" style="width:22px;height:22px"></button></div>
@@ -699,6 +711,7 @@ function refreshSet(){if(flameSet==="l000")return; /* growth sequence owns the f
 function applyLighter(){
   const l=lighter();
   $("bodyImg").src=ASSET("assets/"+l.file+"_b.webp");
+  $("skinThumbLid").src=ASSET("assets/"+l.file+"_l.webp");$("skinThumbBody").src=ASSET("assets/"+l.file+"_b.webp");
   $("lidImg").src=ASSET("assets/"+l.file+"_l.webp");
   $("lidWrap").style.transformOrigin=l.hinge[0]+"px "+l.hinge[1]+"px";
   const em=$("engraveMain"),f=font();
@@ -841,7 +854,7 @@ stage.addEventListener("pointermove",e=>{
     let a=gesture.wasOpen?LID_OPEN*(1-gesture.progress):LID_OPEN*gesture.progress;
     if(gesture.wasOpen&&locked)a=Math.max(126,a); /* lock resists closing */
     lidAngle=a;lidVel=0;renderLid();
-    if(!gesture.wasOpen&&a>4)requestMotionOnce();
+    
   }else if(gesture.mode==="wheel"){
     wheelAngle+=(pt.y-gesture.lastY)*3.4;renderWheel();
     if(dy>26){light(Math.max(1200,Math.min(2600,dy/Math.max(30,now-gesture.t)*2600)));gesture.mode="done"}
@@ -860,7 +873,7 @@ function endGesture(e){
     const complete=g.progress>0.32||flick;
     let targetOpen=complete?!g.wasOpen:g.wasOpen;
     if(locked&&g.wasOpen)targetOpen=true; /* lock holds it open */
-    if(targetOpen&&!g.wasOpen)requestMotionOnce();
+    
     lidOpen=g.wasOpen; /* let setLid see the transition */
     setLid(targetOpen,true,true);
     return;
@@ -870,7 +883,7 @@ function endGesture(e){
   const inWheel=g.x0>180&&g.x0<270&&g.y0>180&&g.y0<300;
   const inBody=g.y0>=285&&g.x0>30&&g.x0<285;
   if(!lidOpen){
-    if(inLid&&(Math.abs(dx)>24||Math.abs(dy)>24||dt<350)){requestMotionOnce();setLid(true)}
+    if(inLid&&(Math.abs(dx)>24||Math.abs(dy)>24||dt<350)){setLid(true)}
     return;
   }
   if(!lit&&inWheel&&(dy>14||dt<350)){light(dy>14?1700:1400);return}
@@ -885,28 +898,73 @@ stage.addEventListener("pointercancel",()=>{
 });
 document.addEventListener("contextmenu",e=>e.preventDefault());
 
-/* motion: tilt + wrist flick, permission asked once per opening */
-let motionAsked=false,lastShake=0,shakeArmed=true;
+/* motion: tilt + shake. iOS needs a visible button whose tap handler
+   synchronously requests DeviceMotion permission (once per opening);
+   no motion icon exists in the original IPA, so the glyph is a declared
+   invention in the original grey-glyph family. The button lights only
+   while devicemotion events are actually arriving. */
+let motionAsked=false,motionGranted=false,sensorOn=false,sensorDenied=false,lastMotionTs=0,sensorWatch=null;
+function renderSensorBtn(){
+  const b=$("sensorBtn"),live=sensorOn&&performance.now()-lastMotionTs<2500;
+  b.classList.toggle("on",live);
+  b.classList.toggle("denied",sensorDenied&&!live);
+  b.setAttribute("aria-pressed",live?"true":"false");
+  b.setAttribute("aria-label",live?"Sensor de movimento ativo — chacoalhe para abrir ou fechar a tampa":"Ativar sensor de movimento");
+}
+function watchSensor(){
+  if(sensorWatch)return;
+  sensorWatch=setInterval(()=>{ /* truthful light: dies if events stop */
+    if(sensorOn&&performance.now()-lastMotionTs>=2500)sensorOn=false;
+    renderSensorBtn();
+  },600);
+}
 function requestMotionOnce(){
-  if(motionAsked)return;motionAsked=true;
+  if(motionAsked)return;motionAsked=true;watchSensor();
   try{
     if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){
-      DeviceMotionEvent.requestPermission().catch(()=>{});
+      DeviceMotionEvent.requestPermission().then(r=>{
+        if(r==="granted"){motionGranted=true;sensorDenied=false;sensorOn=true}
+        else{sensorDenied=true;sensorOn=false}
+        renderSensorBtn();
+      }).catch(()=>{sensorDenied=true;sensorOn=false;renderSensorBtn()});
+    }else{
+      /* no permission API (desktop/Android): on only when events arrive */
+      sensorOn=true;renderSensorBtn();
     }
-  }catch(e){}
+  }catch(e){sensorDenied=true;renderSensorBtn()}
+}
+/* deliberate shake: >=2 direction reversals of strong acceleration inside
+   800ms with a hard peak. Pickup/tilt/walking are one-direction or weak
+   and never fire. Cooldown + rearm below threshold. */
+let lastShake=0,shakeArmed=true,shakeVec=null,shakeReversals=[],shakePeak=0;
+function handleShake(a,now){
+  const m=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);
+  if(m<6){shakeArmed=true;shakeVec=null;shakeReversals=[];shakePeak=0;return}
+  if(!sensorOn||!shakeArmed||now-lastShake<1000)return;
+  if(m<13)return;
+  shakePeak=Math.max(shakePeak,m);
+  const v={x:a.x/m,y:a.y/m,z:a.z/m};
+  if(shakeVec&&(v.x*shakeVec.x+v.y*shakeVec.y+v.z*shakeVec.z)<-0.35){
+    shakeReversals.push(now);
+    shakeReversals=shakeReversals.filter(t=>now-t<800);
+    if(shakeReversals.length>=2&&shakePeak>=19){
+      shakeArmed=false;lastShake=now;shakeReversals=[];shakePeak=0;shakeVec=null;
+      unlockSounds();
+      if(lidOpen){if(!locked)setLid(false)}else setLid(true);
+      return;
+    }
+  }
+  shakeVec=v;
 }
 addEventListener("devicemotion",e=>{
   const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;
+  lastMotionTs=performance.now();
+  if(motionGranted||motionAsked)sensorOn=true;
+  renderSensorBtn();
   tiltDeg=Math.atan2(a.x,Math.abs(a.y)+0.001)*180/Math.PI*(a.y>0?1:1);
   upsideDown=a.y>6;
   if(lit)refreshSet();
-  const m=Math.sqrt((e.acceleration?.x||0)**2+(e.acceleration?.y||0)**2+(e.acceleration?.z||0)**2);
-  const now=performance.now();
-  if(m>22&&shakeArmed&&now-lastShake>900){
-    shakeArmed=false;lastShake=now;
-    if(lidOpen){if(!locked)setLid(false)}else setLid(true);
-  }
-  if(m<6)shakeArmed=true;
+  if(e.acceleration&&e.acceleration.x!==null)handleShake(e.acceleration,performance.now());
 });
 addEventListener("deviceorientation",e=>{
   if(e.gamma===null)return;
@@ -1023,16 +1081,22 @@ window.__zippoTest={handleBlowLevel,computeBlowScore,setLid,light,spinWheel,
     sndVol:+SND.blow.volume.toFixed(2),sndRate:+SND.blow.playbackRate.toFixed(2),sndOn:blowSndOn}),
   setAngle:a=>{if(lidRAF){cancelAnimationFrame(lidRAF);lidRAF=null}lidAngle=Math.abs(a);lidOpen=lidAngle>75;animating=false;renderLid()},
   setWheel:a=>{wheelAngle=a;renderWheel()},
-  state:()=>({lidOpen,lit,locked,microOn,selectedId,flameSet,lidAngle:-Math.round(lidAngle),wheelAngle:Math.round(wheelAngle)}),
+  state:()=>({lidOpen,lit,locked,microOn,selectedId,flameSet,lidAngle:-Math.round(lidAngle),wheelAngle:Math.round(wheelAngle),sensorOn,sensorDenied,motionAsked,tiltDeg:+tiltDeg.toFixed(1)}),
   designs:()=>LIGHTERS.length,select:id=>{selectedId=id;applyLighter();renderLid()}};
 
 /* top buttons */
 $("lockBtn").addEventListener("click",()=>{
   locked=!locked;store.set("lock",locked);applyLighter();
-  if(locked&&!lidOpen){requestMotionOnce();setLid(true)}
+  if(locked&&!lidOpen){setLid(true)}
 });
 $("microBtn").addEventListener("click",()=>setMicro(!microOn));
 $("collectionBtn").addEventListener("click",openCollection);
+$("sensorBtn").addEventListener("click",()=>{
+  unlockSounds(); /* same gesture primes the click sounds */
+  if(sensorOn&&performance.now()-lastMotionTs<2500){sensorOn=false;renderSensorBtn();return} /* tap again: shake off */
+  if(motionAsked&&!sensorDenied){sensorOn=true;renderSensorBtn();return} /* already granted: no re-ask */
+  requestMotionOnce(); /* synchronous permission request inside the tap */
+});
 
 /* collection */
 let previewId=selectedId;
