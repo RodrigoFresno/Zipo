@@ -401,5 +401,967 @@
   ],
   "shadow": "#FFFFFF",
   "text": "#000000"
+ },
+ {
+  "id": 32,
+  "file": "apk_200",
+  "name": "Brushed Chrome Android",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 33,
+  "file": "apk_20842",
+  "name": "Anarchy Black",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 34,
+  "file": "apk_21067",
+  "name": "Red Dragon",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 35,
+  "file": "apk_211",
+  "name": "Black Crackle",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 36,
+  "file": "apk_214zl",
+  "name": "White Zippo Logo",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 37,
+  "file": "apk_218",
+  "name": "Black Matte",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 38,
+  "file": "apk_218zb",
+  "name": "Black Matte Zippo Border",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 39,
+  "file": "apk_218zl",
+  "name": "Black Matte Zippo Logo",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 40,
+  "file": "apk_221",
+  "name": "Green Matte",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 41,
+  "file": "apk_221zl",
+  "name": "Green Matte Zippo Logo",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 42,
+  "file": "apk_231",
+  "name": "Orange Matte",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 43,
+  "file": "apk_231zl",
+  "name": "Orange Matte Zippo Logo",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 44,
+  "file": "apk_233",
+  "name": "Red Matte",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 45,
+  "file": "apk_236",
+  "name": "Black Crackle Matte",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 46,
+  "file": "apk_24472",
+  "name": "Yin Yang",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 47,
+  "file": "apk_24699",
+  "name": "Shamrock Green",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 48,
+  "file": "apk_24721",
+  "name": "Black Cross Gold",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 49,
+  "file": "apk_24751",
+  "name": "Venetian Zippo Classic",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 50,
+  "file": "apk_24797",
+  "name": "Made in USA Flag",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 51,
+  "file": "apk_24800",
+  "name": "Butterfly Sketch",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 52,
+  "file": "apk_24879",
+  "name": "Cowboy",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 53,
+  "file": "apk_24892",
+  "name": "Pole Dancer Gold",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 54,
+  "file": "apk_28042",
+  "name": "Colour Skull",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 55,
+  "file": "apk_28180",
+  "name": "Footprints",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 56,
+  "file": "apk_28280",
+  "name": "Zippo Diamond Plate",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 57,
+  "file": "apk_28290",
+  "name": "America Eagle",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 58,
+  "file": "apk_28303",
+  "name": "Wolf",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 59,
+  "file": "apk_28323",
+  "name": "Ace of Spades",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 60,
+  "file": "apk_28341",
+  "name": "Blue Alligator",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 61,
+  "file": "apk_28442",
+  "name": "Butterfly Rainbow",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 62,
+  "file": "apk_28448",
+  "name": "Pole Dancer",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 63,
+  "file": "apk_28449",
+  "name": "Eagle Flag",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 64,
+  "file": "apk_28457",
+  "name": "Venetian Gold",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 65,
+  "file": "apk_28458",
+  "name": "Serenity Prayer",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 66,
+  "file": "apk_28462",
+  "name": "Bald Eagle",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 67,
+  "file": "apk_28491",
+  "name": "Made in USA Street Chrome",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 68,
+  "file": "apk_28504",
+  "name": "Death Reaper",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 69,
+  "file": "apk_28526",
+  "name": "Cross Red Ribbon",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 70,
+  "file": "apk_28530",
+  "name": "Venetian Scroll",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 71,
+  "file": "apk_28645",
+  "name": "Horse",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 72,
+  "file": "apk_28653",
+  "name": "Star Flag",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 73,
+  "file": "apk_28663",
+  "name": "Gentlemen's Style",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 74,
+  "file": "apk_28794",
+  "name": "Sugar Skull",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 75,
+  "file": "apk_28797",
+  "name": "Queen",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 76,
+  "file": "apk_28798",
+  "name": "King",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 77,
+  "file": "apk_28802",
+  "name": "Pegasus",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 78,
+  "file": "apk_29230",
+  "name": "Tribal Skull",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 79,
+  "file": "apk_29231",
+  "name": "Venetian Cross Light",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 80,
+  "file": "apk_29232",
+  "name": "Compass",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 81,
+  "file": "apk_29234",
+  "name": "Waves",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 82,
+  "file": "apk_29235",
+  "name": "Diagonal Stripes",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 83,
+  "file": "apk_29236",
+  "name": "Zippo Flame Circle",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 84,
+  "file": "apk_29241",
+  "name": "Zippo Logo Street Chrome",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 85,
+  "file": "apk_29242",
+  "name": "Street Chrome Texture",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 86,
+  "file": "apk_29246",
+  "name": "Brown Crocodile",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 87,
+  "file": "apk_29251",
+  "name": "Blue Embossed",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 88,
+  "file": "apk_29256",
+  "name": "Rio Christ the Redeemer",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 89,
+  "file": "apk_29258",
+  "name": "Heartbeat",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 90,
+  "file": "apk_29259",
+  "name": "Rooster",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 91,
+  "file": "apk_352",
+  "name": "Venetian Floral",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 92,
+  "file": "apk_359",
+  "name": "Ship and Lighthouse",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 93,
+  "file": "apk_769",
+  "name": "White Wolf",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 94,
+  "file": "apk_carolina_rebellion",
+  "name": "Carolina Rebellion 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 95,
+  "file": "apk_ci403093",
+  "name": "DCODE 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 96,
+  "file": "apk_ci403979",
+  "name": "Knotfest 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 97,
+  "file": "apk_download2016",
+  "name": "Download 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 98,
+  "file": "apk_main_square",
+  "name": "Main Square 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 99,
+  "file": "apk_northern_invasion",
+  "name": "Northern Invasion 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 100,
+  "file": "apk_pinkpop",
+  "name": "Pinkpop 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 101,
+  "file": "apk_rockamring",
+  "name": "Rock am Ring 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 102,
+  "file": "apk_rocklahoma",
+  "name": "Rocklahoma 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 103,
+  "file": "apk_rockontherange",
+  "name": "Rock on the Range 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 104,
+  "file": "apk_rockville",
+  "name": "Rockville 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 105,
+  "file": "apk_slipknot",
+  "name": "Slipknot",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
  }
 ]

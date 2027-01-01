@@ -85,6 +85,32 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 #codesScroll img{display:block;margin:0 auto}
 #codesInitial{width:136px}
 #codesImage{width:min(298px,92vw)}
+
+#menuBtn{left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:52px;height:52px;padding:14px;background:rgba(10,10,10,.62);border:1px solid rgba(255,255,255,.28);border-radius:50%}
+#menuBtn span{display:block;height:3px;background:#ddd;border-radius:2px;margin:4px 0}
+#menuBtn:active span{background:#fff}
+#menu{background:linear-gradient(180deg,#1a1a1a,#050505 40%)}
+#menuHead{padding:calc(env(safe-area-inset-top,0px) + 18px) 20px 6px;text-align:center}
+#menuHead img{width:min(300px,78vw);display:block;margin:0 auto}
+#menuHead .sub{color:#999;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+#menuList{flex:1;overflow-y:auto;padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 22px);touch-action:pan-y}
+.menuItem{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:linear-gradient(180deg,#2b2b2b,#161616);border:1px solid #3d3d3d;border-radius:14px;color:#fff;padding:15px 16px;margin:0 0 10px;font-size:17px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 6px rgba(0,0,0,.6)}
+.menuItem:active{filter:brightness(1.5);transform:scale(.985)}
+.menuItem .ic{flex:none;width:38px;height:38px;border-radius:50%;background:#0a0a0a;border:1px solid #444;display:flex;align-items:center;justify-content:center;font-size:19px}
+.menuItem .tx{flex:1}.menuItem .tx small{display:block;color:#999;font-size:12.5px;margin-top:2px}
+.menuItem .st{color:#bbb;font-size:13px}.menuItem .st.on{color:#ff5347;font-weight:bold}
+#menuClose{position:absolute;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);width:44px;height:44px;border-radius:50%;background:rgba(20,20,20,.8);border:1px solid #444;color:#fff;font-size:19px;cursor:pointer;z-index:2}
+.thumb.create{display:flex;align-items:center;justify-content:center;background:#181818;border:2px dashed #666;color:#fff;font-size:30px}
+#delCustom{position:absolute;right:12px;bottom:12px;background:#7a130d;border:1px solid #ff5347;color:#fff;border-radius:10px;padding:9px 13px;font-size:14px;display:none;cursor:pointer;z-index:3}
+#createWrap{flex:1;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 20px);touch-action:pan-y}
+#createCanvas{width:min(264px,72vw);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.85);touch-action:none;background:#000}
+.createRow{display:flex;gap:10px;width:min(340px,92vw);margin-top:14px}
+.createRow button,.createRow label{flex:1;text-align:center;background:linear-gradient(180deg,#333,#181818);border:1px solid #4a4a4a;color:#fff;border-radius:12px;padding:13px 8px;font-size:15.5px;cursor:pointer}
+.createRow button:active,.createRow label:active{filter:brightness(1.6)}
+#saveCustom{background:linear-gradient(180deg,#c1271b,#7a130d);border-color:#ff5347;font-weight:bold}
+#customName{width:min(340px,92vw);margin-top:12px;background:#111;border:1px solid #444;border-radius:12px;color:#fff;padding:13px;font-size:16px;text-align:center;-webkit-user-select:text;user-select:text}
+#zoomRange{width:min(340px,92vw);margin-top:16px;accent-color:#c1271b;height:34px}
+.createHint{color:#999;font-size:13px;margin-top:8px;text-align:center;line-height:1.45}
 </style></head><body>
 <div id="stage">
   <div id="grillGroup" class="layer">
@@ -105,6 +131,39 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
   <button id="collectionBtn" class="iconbtn" aria-label="Collection — trocar skin"><span class="skinThumb"><img class="stL" id="skinThumbLid" alt=""><img class="stB" id="skinThumbBody" alt=""></span></button>
   <button id="sensorBtn" class="iconbtn" aria-label="Ativar sensor de movimento" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="glyph" x="11" y="5" width="10" height="22" rx="2.5"/><line class="glyph" x1="14.5" y1="23.8" x2="17.5" y2="23.8"/><path class="glyph" d="M6.5 10.5a9 9 0 0 0 0 11"/><path class="glyph" d="M25.5 10.5a9 9 0 0 1 0 11"/><circle class="dot" cx="16" cy="8.6" r="1.15"/></svg></button>
 
+
+  <button id="menuBtn" class="iconbtn" aria-label="Menu"><span></span><span></span><span></span></button>
+
+<div id="menu" class="screen">
+  <button id="menuClose" aria-label="Fechar menu">✕</button>
+  <div id="menuHead"><img data-a="assets/zippo-logo-hd.webp" alt="Zippo"><div class="sub">Virtual Zippo Lighter</div></div>
+  <div id="menuList">
+    <button class="menuItem" data-act="skins"><span class="ic">▦</span><span class="tx">Coleção de skins<small id="menuSkinCount">105 skins liberadas</small></span><span class="st">›</span></button>
+    <button class="menuItem" data-act="create"><span class="ic">＋</span><span class="tx">Criar skin com foto<small>Sua foto com profundidade de metal</small></span><span class="st">›</span></button>
+    <button class="menuItem" data-act="mine"><span class="ic">♥</span><span class="tx">Minhas skins<small id="menuMineCount">Nenhuma ainda</small></span><span class="st">›</span></button>
+    <button class="menuItem" data-act="engrave"><span class="ic">Aa</span><span class="tx">Gravação<small>Texto gravado no isqueiro</small></span><span class="st">›</span></button>
+    <button class="menuItem" data-act="sensor"><span class="ic">◎</span><span class="tx">Sensor / chacoalhar<small>Abre e fecha a tampinha</small></span><span class="st" id="menuSensorSt">desligado</span></button>
+    <button class="menuItem" data-act="micro"><span class="ic">🎙</span><span class="tx">Microfone / assopro<small>A chama reage ao assopro</small></span><span class="st" id="menuMicroSt">desligado</span></button>
+    <button class="menuItem" data-act="settings"><span class="ic">⚙</span><span class="tx">Configurações<small>Como usar</small></span><span class="st">›</span></button>
+    <button class="menuItem" data-act="codes"><span class="ic">#</span><span class="tx">Códigos Zippo<small>Date seu isqueiro</small></span><span class="st">›</span></button>
+  </div>
+</div>
+
+<div id="create" class="screen">
+  <div class="navbar"><button class="navbtn" id="createBack" aria-label="Voltar"><img data-a="assets/back-icon.webp" alt=""></button><div class="title">Criar skin</div><div style="width:48px"></div></div>
+  <div id="createWrap">
+    <canvas id="createCanvas" width="618" height="975"></canvas>
+    <div class="createHint">Arraste a foto pra posicionar, pinça ou slider pra zoom.<br>A foto fica só no seu aparelho.</div>
+    <input id="zoomRange" type="range" min="1" max="3" step="0.01" value="1" aria-label="Zoom da foto">
+    <input id="customName" maxlength="28" placeholder="Nome da skin (opcional)">
+    <div class="createRow">
+      <label for="photoInput">📷 Escolher foto</label>
+      <button id="saveCustom">Salvar skin</button>
+    </div>
+    <input id="photoInput" type="file" accept="image/*" style="display:none">
+  </div>
+</div>
+
 <div id="collection" class="screen">
   <div class="navbar"><button class="navbtn" id="colBack" aria-label="Back"><img data-a="assets/back-icon.webp" alt=""></button><div class="title">Collection</div><button class="navbtn" id="gearBtn" aria-label="Settings"><img data-a="assets/gear-icon.webp" alt="" style="width:22px;height:22px"></button></div>
   <div id="previewWrap">
@@ -114,6 +173,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
     <textarea id="engraveEdit" maxlength="60" rows="2"></textarea>
     <button id="fontBtn" aria-label="Font"><img data-a="assets/font-selection-button.webp" alt=""></button>
   </div>
+  <button id="delCustom">Apagar skin</button>
   <div id="thumbs"></div><div id="dots"></div>
   <div id="fontPicker"></div>
 </div>
@@ -166,6 +226,20 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 <script src="assets-8.js"></script>
 <script src="assets-9.js"></script>
 <script src="assets-10.js"></script>
+<script src="assets-11.js"></script>
+<script src="assets-12.js"></script>
+<script src="assets-13.js"></script>
+<script src="assets-14.js"></script>
+<script src="assets-15.js"></script>
+<script src="assets-16.js"></script>
+<script src="assets-17.js"></script>
+<script src="assets-18.js"></script>
+<script src="assets-19.js"></script>
+<script src="assets-20.js"></script>
+<script src="assets-21.js"></script>
+<script src="assets-22.js"></script>
+<script src="assets-23.js"></script>
+<script src="assets-24.js"></script>
 <script>
 /* transport loader: images = data URIs; mp3 base64 -> Blob URL (never data-URI audio) */
 window.ASSET=function(p){var v=(window.__ASSETS||{})[p];if(!v)return p;
@@ -583,6 +657,968 @@ const LIGHTERS=[
   ],
   "shadow": "#FFFFFF",
   "text": "#000000"
+ },
+ {
+  "id": 32,
+  "file": "apk_200",
+  "name": "Brushed Chrome Android",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 33,
+  "file": "apk_20842",
+  "name": "Anarchy Black",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 34,
+  "file": "apk_21067",
+  "name": "Red Dragon",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 35,
+  "file": "apk_211",
+  "name": "Black Crackle",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 36,
+  "file": "apk_214zl",
+  "name": "White Zippo Logo",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 37,
+  "file": "apk_218",
+  "name": "Black Matte",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 38,
+  "file": "apk_218zb",
+  "name": "Black Matte Zippo Border",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 39,
+  "file": "apk_218zl",
+  "name": "Black Matte Zippo Logo",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 40,
+  "file": "apk_221",
+  "name": "Green Matte",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 41,
+  "file": "apk_221zl",
+  "name": "Green Matte Zippo Logo",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 42,
+  "file": "apk_231",
+  "name": "Orange Matte",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 43,
+  "file": "apk_231zl",
+  "name": "Orange Matte Zippo Logo",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 44,
+  "file": "apk_233",
+  "name": "Red Matte",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 45,
+  "file": "apk_236",
+  "name": "Black Crackle Matte",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 46,
+  "file": "apk_24472",
+  "name": "Yin Yang",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 47,
+  "file": "apk_24699",
+  "name": "Shamrock Green",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 48,
+  "file": "apk_24721",
+  "name": "Black Cross Gold",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 49,
+  "file": "apk_24751",
+  "name": "Venetian Zippo Classic",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 50,
+  "file": "apk_24797",
+  "name": "Made in USA Flag",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 51,
+  "file": "apk_24800",
+  "name": "Butterfly Sketch",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 52,
+  "file": "apk_24879",
+  "name": "Cowboy",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 53,
+  "file": "apk_24892",
+  "name": "Pole Dancer Gold",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 54,
+  "file": "apk_28042",
+  "name": "Colour Skull",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 55,
+  "file": "apk_28180",
+  "name": "Footprints",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 56,
+  "file": "apk_28280",
+  "name": "Zippo Diamond Plate",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 57,
+  "file": "apk_28290",
+  "name": "America Eagle",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 58,
+  "file": "apk_28303",
+  "name": "Wolf",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 59,
+  "file": "apk_28323",
+  "name": "Ace of Spades",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 60,
+  "file": "apk_28341",
+  "name": "Blue Alligator",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 61,
+  "file": "apk_28442",
+  "name": "Butterfly Rainbow",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 62,
+  "file": "apk_28448",
+  "name": "Pole Dancer",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 63,
+  "file": "apk_28449",
+  "name": "Eagle Flag",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 64,
+  "file": "apk_28457",
+  "name": "Venetian Gold",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 65,
+  "file": "apk_28458",
+  "name": "Serenity Prayer",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 66,
+  "file": "apk_28462",
+  "name": "Bald Eagle",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 67,
+  "file": "apk_28491",
+  "name": "Made in USA Street Chrome",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 68,
+  "file": "apk_28504",
+  "name": "Death Reaper",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 69,
+  "file": "apk_28526",
+  "name": "Cross Red Ribbon",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 70,
+  "file": "apk_28530",
+  "name": "Venetian Scroll",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 71,
+  "file": "apk_28645",
+  "name": "Horse",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 72,
+  "file": "apk_28653",
+  "name": "Star Flag",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 73,
+  "file": "apk_28663",
+  "name": "Gentlemen's Style",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 74,
+  "file": "apk_28794",
+  "name": "Sugar Skull",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 75,
+  "file": "apk_28797",
+  "name": "Queen",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 76,
+  "file": "apk_28798",
+  "name": "King",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 77,
+  "file": "apk_28802",
+  "name": "Pegasus",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 78,
+  "file": "apk_29230",
+  "name": "Tribal Skull",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 79,
+  "file": "apk_29231",
+  "name": "Venetian Cross Light",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 80,
+  "file": "apk_29232",
+  "name": "Compass",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 81,
+  "file": "apk_29234",
+  "name": "Waves",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 82,
+  "file": "apk_29235",
+  "name": "Diagonal Stripes",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 83,
+  "file": "apk_29236",
+  "name": "Zippo Flame Circle",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 84,
+  "file": "apk_29241",
+  "name": "Zippo Logo Street Chrome",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 85,
+  "file": "apk_29242",
+  "name": "Street Chrome Texture",
+  "engrave": true,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 86,
+  "file": "apk_29246",
+  "name": "Brown Crocodile",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 87,
+  "file": "apk_29251",
+  "name": "Blue Embossed",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 88,
+  "file": "apk_29256",
+  "name": "Rio Christ the Redeemer",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 89,
+  "file": "apk_29258",
+  "name": "Heartbeat",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 90,
+  "file": "apk_29259",
+  "name": "Rooster",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 91,
+  "file": "apk_352",
+  "name": "Venetian Floral",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 92,
+  "file": "apk_359",
+  "name": "Ship and Lighthouse",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 93,
+  "file": "apk_769",
+  "name": "White Wolf",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#FFFFFF",
+  "text": "#000000"
+ },
+ {
+  "id": 94,
+  "file": "apk_carolina_rebellion",
+  "name": "Carolina Rebellion 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 95,
+  "file": "apk_ci403093",
+  "name": "DCODE 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 96,
+  "file": "apk_ci403979",
+  "name": "Knotfest 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 97,
+  "file": "apk_download2016",
+  "name": "Download 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 98,
+  "file": "apk_main_square",
+  "name": "Main Square 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 99,
+  "file": "apk_northern_invasion",
+  "name": "Northern Invasion 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 100,
+  "file": "apk_pinkpop",
+  "name": "Pinkpop 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 101,
+  "file": "apk_rockamring",
+  "name": "Rock am Ring 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 102,
+  "file": "apk_rocklahoma",
+  "name": "Rocklahoma 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 103,
+  "file": "apk_rockontherange",
+  "name": "Rock on the Range 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 104,
+  "file": "apk_rockville",
+  "name": "Rockville 2016",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
+ },
+ {
+  "id": 105,
+  "file": "apk_slipknot",
+  "name": "Slipknot",
+  "engrave": false,
+  "cat": 4,
+  "hinge": [
+   7.0,
+   122.0
+  ],
+  "shadow": "#000000",
+  "text": "#FFFFFF"
  }
 ];
 const FONTS=[{id:1,name:"AmericanTypewriter",css:"'American Typewriter',Georgia,serif",size:22},
@@ -594,6 +1630,10 @@ const FONTS=[{id:1,name:"AmericanTypewriter",css:"'American Typewriter',Georgia,
 {id:7,name:"Zapfino",css:"Zapfino,'Snell Roundhand',cursive",size:14}];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem("zippo31_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("zippo31_"+k,JSON.stringify(v))}catch(e){}}};
+let customSkins=store.get("customSkins",[]);
+customSkins.forEach(c=>LIGHTERS.push({id:c.id,file:null,name:c.name,engrave:true,cat:9,hinge:[7,122],shadow:"#000",text:"#fff",bodySrc:c.body,lidSrc:c.lid,custom:true}));
+const bodySrc=l=>l.bodySrc||ASSET("assets/"+l.file+"_b.webp");
+const lidSrc=l=>l.lidSrc||ASSET("assets/"+l.file+"_l.webp");
 let selectedId=store.get("selectedLighterId",1);
 let engraveText=store.get("engraveText","");
 let engraveFontId=store.get("engraveFontId",3);
@@ -710,9 +1750,9 @@ function refreshSet(){if(flameSet==="l000")return; /* growth sequence owns the f
 
 function applyLighter(){
   const l=lighter();
-  $("bodyImg").src=ASSET("assets/"+l.file+"_b.webp");
-  $("skinThumbLid").src=ASSET("assets/"+l.file+"_l.webp");$("skinThumbBody").src=ASSET("assets/"+l.file+"_b.webp");
-  $("lidImg").src=ASSET("assets/"+l.file+"_l.webp");
+  $("bodyImg").src=bodySrc(l);
+  $("skinThumbLid").src=lidSrc(l);$("skinThumbBody").src=bodySrc(l);
+  $("lidImg").src=lidSrc(l);
   $("lidWrap").style.transformOrigin=l.hinge[0]+"px "+l.hinge[1]+"px";
   const em=$("engraveMain"),f=font();
   em.textContent=l.engrave?engraveText:"";
@@ -1102,9 +2142,11 @@ $("sensorBtn").addEventListener("click",()=>{
 let previewId=selectedId;
 function buildThumbs(){
   const t=$("thumbs");t.innerHTML="";
+  const ct=document.createElement("div");ct.className="thumb create";ct.textContent="＋";ct.title="Criar skin com foto";
+  ct.addEventListener("click",()=>{$("collection").classList.remove("on");openCreate()});t.appendChild(ct);
   LIGHTERS.forEach(l=>{
     const d=document.createElement("div");d.className="thumb"+(l.id===previewId?" sel":"");d.dataset.id=l.id;
-    d.innerHTML='<img class="tl" src="'+ASSET("assets/"+l.file+"_l.webp")+'" alt=""><img class="tb" src="'+ASSET("assets/"+l.file+"_b.webp")+'" alt="">';
+    d.innerHTML='<img class="tl" src="'+lidSrc(l)+'" alt=""><img class="tb" src="'+bodySrc(l)+'" alt="">';
     d.addEventListener("click",()=>{previewId=l.id;updatePreview();buildThumbs()});
     t.appendChild(d);
   });
@@ -1119,9 +2161,10 @@ function updatePreview(){
   const cx=(W-pw)/2,top=Math.max(44,(H-325*ps)/2);
   $("prevName").textContent=l.name;$("prevName").style.top=(top-34)+"px";
   const pl=$("prevLid"),pb=$("prevBody");
-  if(pl.dataset.file!==l.file){pl.dataset.file=l.file;
+  if(pl.dataset.lid!==String(l.id)){
+    pl.dataset.lid=String(l.id);
     pl.style.opacity="0";pb.style.opacity="0";
-    pl.src=ASSET("assets/"+l.file+"_l.webp");pb.src=ASSET("assets/"+l.file+"_b.webp");
+    pl.src=lidSrc(l);pb.src=bodySrc(l);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{pl.style.opacity="1";pb.style.opacity="1"}));
   }
   pl.style.width=pw+"px";pl.style.height=(130*ps)+"px";
@@ -1136,6 +2179,7 @@ function updatePreview(){
   eb.style.fontFamily=f.css;eb.style.fontSize=(f.size*ps)+"px";
   eb.style.color=engraveText?l.text:"#888";
   eb.style.textShadow=engraveText?"0 1px 0 "+l.shadow:"none";
+  $("delCustom").style.display=l.custom?"block":"none";
   const fb=$("fontBtn");fb.style.display=l.engrave?"block":"none";
   fb.style.left=(cx+pw-40)+"px";fb.style.top=(top+(123+150)*ps)+"px";
   const ee=$("engraveEdit");ee.style.width=(190*ps)+"px";
@@ -1167,6 +2211,123 @@ $("fontBtn").addEventListener("click",()=>{
   fp.classList.toggle("on");
 });
 addEventListener("resize",()=>{if($("collection").classList.contains("on"))updatePreview()});
+
+
+/* ===== menu + custom photo skins (Rodrigo ordered; declared additions) ===== */
+function refreshMenu(){
+  $("menuSkinCount").textContent=LIGHTERS.length+" skins liberadas";
+  $("menuMineCount").textContent=customSkins.length?customSkins.length+" criada(s) por você":"Nenhuma ainda";
+  const so=sensorOn&&performance.now()-lastMotionTs<2500;
+  $("menuSensorSt").textContent=so?"ligado":"desligado";$("menuSensorSt").className="st"+(so?" on":"");
+  $("menuMicroSt").textContent=microOn?"ligado":"desligado";$("menuMicroSt").className="st"+(microOn?" on":"");
+}
+$("menuBtn").addEventListener("click",()=>{refreshMenu();$("menu").classList.add("on")});
+$("menuClose").addEventListener("click",()=>$("menu").classList.remove("on"));
+document.querySelectorAll(".menuItem").forEach(b=>b.addEventListener("click",()=>{
+  const a=b.dataset.act;
+  if(a==="sensor"){$("sensorBtn").click();setTimeout(refreshMenu,350);return}
+  if(a==="micro"){$("microBtn").click();setTimeout(refreshMenu,350);return}
+  $("menu").classList.remove("on");
+  if(a==="skins"||a==="engrave")openCollection();
+  else if(a==="mine"){openCollection();requestAnimationFrame(()=>{const t=$("thumbs");t.scrollLeft=t.scrollWidth})}
+  else if(a==="create")openCreate();
+  else if(a==="settings")$("settings").classList.add("on");
+  else if(a==="codes")$("codes").classList.add("on");
+}));
+
+/* depth composite: photo UNDER chrome shading (multiply shadows + screen
+   highlights derived from brushed-chrome luminance, bevel/seam gradients) */
+const shadeImgs={};
+["mult-b","mult-l","screen-b","screen-l"].forEach(k=>{const i=new Image();i.src=ASSET("assets/shade-"+k+".webp");shadeImgs[k]=i});
+let editImg=null,editScale=1,editX=0,editY=0;
+function drawPiece(ctx,part,dx,dy,w,h,photo,px,py,pw,ph){
+  ctx.save();ctx.beginPath();
+  const r=part==="l"?26:34;
+  ctx.roundRect(dx,dy,w,h,r);ctx.clip();
+  if(photo)ctx.drawImage(photo,px,py,pw,ph);
+  else{const g=ctx.createLinearGradient(dx,0,dx+w,0);g.addColorStop(0,"#555");g.addColorStop(.5,"#bbb");g.addColorStop(1,"#444");ctx.fillStyle=g;ctx.fillRect(dx,dy,w,h)}
+  const m=shadeImgs["mult-"+part],s=shadeImgs["screen-"+part];
+  if(m.complete&&m.naturalWidth)ctx.drawImage(m,dx,dy,w,h);
+  if(s.complete&&s.naturalWidth){ctx.globalCompositeOperation="screen";ctx.drawImage(s,dx,dy,w,h);ctx.globalCompositeOperation="source-over"}
+  /* curvature: dark sides, centre sheen, top/bottom bevel */
+  let g=ctx.createLinearGradient(dx,0,dx+w,0);
+  g.addColorStop(0,"rgba(0,0,0,.55)");g.addColorStop(.12,"rgba(0,0,0,.08)");g.addColorStop(.5,"rgba(255,255,255,.10)");g.addColorStop(.88,"rgba(0,0,0,.10)");g.addColorStop(1,"rgba(0,0,0,.6)");
+  ctx.fillStyle=g;ctx.fillRect(dx,dy,w,h);
+  g=ctx.createLinearGradient(0,dy,0,dy+h);
+  g.addColorStop(0,"rgba(255,255,255,.28)");g.addColorStop(.06,"rgba(255,255,255,0)");g.addColorStop(.94,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.5)");
+  ctx.fillStyle=g;ctx.fillRect(dx,dy,w,h);
+  ctx.restore();
+  ctx.save();ctx.strokeStyle="rgba(0,0,0,.85)";ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(dx+1,dy+1,w-2,h-2,r);ctx.stroke();
+  ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(dx+3,dy+3,w-6,h-6,r);ctx.stroke();ctx.restore();
+}
+function photoRect(W,H){
+  if(!editImg)return[0,0,W,H];
+  const base=Math.max(W/editImg.naturalWidth,H/editImg.naturalHeight)*editScale;
+  const pw=editImg.naturalWidth*base,ph=editImg.naturalHeight*base;
+  return[(W-pw)/2+editX,(H-ph)/2+editY,pw,ph];
+}
+function drawCreate(){
+  const c=$("createCanvas"),ctx=c.getContext("2d");
+  ctx.fillStyle="#000";ctx.fillRect(0,0,c.width,c.height);
+  const[px,py,pw,ph]=photoRect(c.width,c.height);
+  drawPiece(ctx,"l",0,0,c.width,390,editImg,px,py,pw,ph);
+  /* seam gap shadow between lid and body */
+  ctx.fillStyle="rgba(0,0,0,.92)";ctx.fillRect(0,384,c.width,14);
+  ctx.fillStyle="rgba(255,255,255,.22)";ctx.fillRect(0,398,c.width,3);
+  drawPiece(ctx,"b",0,390,c.width,585,editImg,px,py,pw,ph);
+  /* hinge knuckle */
+  ctx.fillStyle="#888";ctx.beginPath();ctx.roundRect(-4,368,34,44,8);ctx.fill();
+  ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(8,368,4,44);ctx.fillRect(20,368,4,44);
+}
+function openCreate(){$("create").classList.add("on");requestAnimationFrame(drawCreate)}
+$("createBack").addEventListener("click",()=>$("create").classList.remove("on"));
+$("photoInput").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{editImg=im;editScale=1;editX=0;editY=0;$("zoomRange").value=1;drawCreate()};
+  im.src=url;
+});
+$("zoomRange").addEventListener("input",e=>{editScale=+e.target.value;drawCreate()});
+(()=>{const c=$("createCanvas");let pts=new Map(),lastD=0;
+  c.addEventListener("pointerdown",e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])});
+  c.addEventListener("pointermove",e=>{
+    if(!pts.has(e.pointerId))return;
+    const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+    const k=c.width/c.clientWidth;
+    if(pts.size===1){editX+=(e.clientX-prev[0])*k;editY+=(e.clientY-prev[1])*k}
+    else if(pts.size===2){const a=[...pts.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);
+      if(lastD)editScale=Math.max(1,Math.min(3,editScale*d/lastD));lastD=d;$("zoomRange").value=editScale}
+    drawCreate();
+  });
+  const end=e=>{pts.delete(e.pointerId);lastD=0};
+  c.addEventListener("pointerup",end);c.addEventListener("pointercancel",end);
+})();
+function renderCustomPiece(part){
+  const c=document.createElement("canvas");
+  c.width=618;c.height=part==="l"?390:585;
+  const ctx=c.getContext("2d");
+  const[px,py,pw,ph]=photoRect(618,975);
+  drawPiece(ctx,part,0,0,c.width,c.height,editImg,px,py-(part==="b"?390:0),pw,ph);
+  return c.toDataURL("image/webp",0.88);
+}
+$("saveCustom").addEventListener("click",()=>{
+  if(!editImg){$("photoInput").click();return}
+  const id=1000+Date.now()%100000000;
+  const skin={id,name:$("customName").value.trim()||"Minha skin",body:renderCustomPiece("b"),lid:renderCustomPiece("l")};
+  customSkins.push(skin);store.set("customSkins",customSkins);
+  LIGHTERS.push({id,file:null,name:skin.name,engrave:true,cat:9,hinge:[7,122],shadow:"#000",text:"#fff",bodySrc:skin.body,lidSrc:skin.lid,custom:true});
+  selectedId=id;store.set("selectedLighterId",id);applyLighter();
+  $("create").classList.remove("on");
+});
+$("delCustom").addEventListener("click",()=>{
+  const l=LIGHTERS.find(x=>x.id===previewId);if(!l||!l.custom)return;
+  customSkins=customSkins.filter(c=>c.id!==l.id);store.set("customSkins",customSkins);
+  const i=LIGHTERS.indexOf(l);LIGHTERS.splice(i,1);
+  if(selectedId===l.id){selectedId=1;store.set("selectedLighterId",1)}
+  previewId=1;buildThumbs();updatePreview();applyLighter();
+});
+window.__zippoCustom={openCreate,drawCreate,setPhoto:im=>{editImg=im;drawCreate()},save:()=>$("saveCustom").click(),
+  count:()=>customSkins.length,menu:()=>{$("menuBtn").click()}};
 
 layout();applyLighter();renderLid();renderWheel();
 setTimeout(()=>{const s=$("splash");s.style.opacity="0";setTimeout(()=>s.remove(),500)},650);
