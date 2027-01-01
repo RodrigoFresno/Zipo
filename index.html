@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000">
 <title>Zippo Lighter</title>
 <link rel="apple-touch-icon" sizes="180x180" href="icon180-v8.png">
@@ -111,6 +111,54 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 #customName{width:min(340px,92vw);margin-top:12px;background:#111;border:1px solid #444;border-radius:12px;color:#fff;padding:13px;font-size:16px;text-align:center;-webkit-user-select:text;user-select:text}
 #zoomRange{width:min(340px,92vw);margin-top:16px;accent-color:#c1271b;height:34px}
 .createHint{color:#999;font-size:13px;margin-top:8px;text-align:center;line-height:1.45}
+
+/* v12: bottom toolbar BELOW lighter, no bolinhas over it (Rodrigo video) */
+:root{--physH:100%;--topFloor:47px;--barH:72px}
+html,body{height:var(--physH)}
+#stage{height:var(--physH)}
+.screen{height:var(--physH)}
+.navbar{height:calc(var(--topFloor) + 44px);padding-top:var(--topFloor)}
+#menuHead{padding-top:calc(var(--topFloor) + 14px)}
+#menuClose{top:calc(var(--topFloor) + 8px)}
+#lockBtn,#microBtn{position:static}
+#toolbar{position:fixed;left:0;right:0;bottom:0;height:var(--barH);z-index:40;display:flex;align-items:stretch;background:linear-gradient(180deg,#2a2a2a,#0d0d0d 55%,#000);border-top:1px solid #444;box-shadow:0 -6px 18px rgba(0,0,0,.7)}
+#toolbar .iconbtn{position:relative;flex:1;width:auto;height:auto;background:none;border:0;border-radius:0;padding:6px 2px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#bbb;font-size:10.5px;letter-spacing:.4px}
+#toolbar .iconbtn:active{background:rgba(255,255,255,.09)}
+#toolbar .iconbtn img{width:26px;height:26px}
+#collectionBtn .skinThumb{width:20px;height:32px}
+#collectionBtn .skinThumb img{width:20px}
+#collectionBtn .skinThumb .stB{top:12px}
+#sensorBtn svg{width:26px;height:26px}
+#menuBtn{transform:none}
+#menuBtn .bars{width:24px}
+#menuBtn span{height:3px;background:#ddd;border-radius:2px;margin:4px 0;display:block}
+#thumbs{height:112px;padding:12px 8px 8px}
+#dots{height:24px;padding-bottom:6px}
+.scroll{padding-bottom:calc(var(--barH) + 18px)}
+#menuList{padding-bottom:26px}
+
+#toolbar .iconbtn{left:auto;right:auto;bottom:auto;top:auto;transform:none}
+#previewWrap{min-height:0}
+#menuList,.scroll{min-height:0}
+#menuBtn img{width:56px;height:20px;object-fit:contain}
+.menuItem .ic img{width:24px;height:24px}
+#toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(var(--barH) + 14px);z-index:80;background:rgba(18,18,18,.94);border:1px solid #555;color:#fff;padding:11px 16px;border-radius:12px;font-size:14.5px;text-align:center;max-width:88vw;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.7)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#sensorBtn .blab{color:inherit}
+#toolbar .iconbtn.on{color:#fff}
+#toolbar .iconbtn.on .blab{color:#ff5347;font-weight:bold}
+
+#toolbar .iconbtn{padding:5px 2px 6px;gap:1px;line-height:1.1}
+#toolbar .iconbtn img{width:24px;height:24px}
+#collectionBtn .skinThumb{width:17px;height:28px}
+#collectionBtn .skinThumb img{width:17px}
+#collectionBtn .skinThumb .stB{top:10px}
+#menuBtn img{width:20px;height:30px;object-fit:contain}
+#sensorBtn svg{width:24px;height:24px}
+#toolbar .blab{display:block;height:auto;background:none;margin:0;font-size:10.5px;line-height:1.15}
+#collectionBtn .skinThumb{flex:none}
+.thumb.create{display:inline-flex;vertical-align:top}
+#collectionBtn .skinThumb img{height:auto}
 </style></head><body>
 <div id="stage">
   <div id="grillGroup" class="layer">
@@ -126,25 +174,20 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
   <img id="sparkImg" class="layer" alt="">
   <div id="engraveMain"></div>
 </div>
-  <button id="lockBtn" class="iconbtn" aria-label="Lock"><img id="lockImg" data-a="assets/lock-icon-off.webp" alt=""></button>
-  <button id="microBtn" class="iconbtn" aria-label="Microphone"><img id="microImg" data-a="assets/micro-icon-off.webp" alt=""></button>
-  <button id="collectionBtn" class="iconbtn" aria-label="Collection — trocar skin"><span class="skinThumb"><img class="stL" id="skinThumbLid" alt=""><img class="stB" id="skinThumbBody" alt=""></span></button>
-  <button id="sensorBtn" class="iconbtn" aria-label="Ativar sensor de movimento" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="glyph" x="11" y="5" width="10" height="22" rx="2.5"/><line class="glyph" x1="14.5" y1="23.8" x2="17.5" y2="23.8"/><path class="glyph" d="M6.5 10.5a9 9 0 0 0 0 11"/><path class="glyph" d="M25.5 10.5a9 9 0 0 1 0 11"/><circle class="dot" cx="16" cy="8.6" r="1.15"/></svg></button>
+  <nav id="toolbar"><button id="collectionBtn" class="iconbtn" aria-label="Collection — trocar skin"><span class="skinThumb"><img class="stL" id="skinThumbLid" alt=""><img class="stB" id="skinThumbBody" alt=""></span><span class="blab">Skins</span></button><button id="lockBtn" class="iconbtn" aria-label="Lock"><img id="lockImg" data-a="assets/lock-icon-off.webp" alt=""><span class="blab">Trava</span></button><button id="menuBtn" class="iconbtn" aria-label="Menu"><img data-a="assets/zippo-flame-seeklogo.webp" alt="Zippo"><span class="blab">Menu</span></button><button id="sensorBtn" class="iconbtn" aria-label="Ativar sensor de movimento" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="glyph" x="11" y="5" width="10" height="22" rx="2.5"/><line class="glyph" x1="14.5" y1="23.8" x2="17.5" y2="23.8"/><path class="glyph" d="M6.5 10.5a9 9 0 0 0 0 11"/><path class="glyph" d="M25.5 10.5a9 9 0 0 1 0 11"/><circle class="dot" cx="16" cy="8.6" r="1.15"/></svg><span class="blab">Sensor</span></button><button id="microBtn" class="iconbtn" aria-label="Microphone"><img id="microImg" data-a="assets/micro-icon-off.webp" alt=""><span class="blab">Assopro</span></button></nav>
 
-
-  <button id="menuBtn" class="iconbtn" aria-label="Menu"><span></span><span></span><span></span></button>
-
+<div id="toast" role="status"></div>
 <div id="menu" class="screen">
   <button id="menuClose" aria-label="Fechar menu">✕</button>
-  <div id="menuHead"><img data-a="assets/zippo-logo-hd.webp" alt="Zippo"><div class="sub">Virtual Zippo Lighter</div></div>
+  <div id="menuHead"><img data-a="assets/zippo-wordmark-white.webp" alt="Zippo"><div class="sub">Virtual Zippo Lighter</div></div>
   <div id="menuList">
     <button class="menuItem" data-act="skins"><span class="ic">▦</span><span class="tx">Coleção de skins<small id="menuSkinCount">105 skins liberadas</small></span><span class="st">›</span></button>
     <button class="menuItem" data-act="create"><span class="ic">＋</span><span class="tx">Criar skin com foto<small>Sua foto com profundidade de metal</small></span><span class="st">›</span></button>
     <button class="menuItem" data-act="mine"><span class="ic">♥</span><span class="tx">Minhas skins<small id="menuMineCount">Nenhuma ainda</small></span><span class="st">›</span></button>
     <button class="menuItem" data-act="engrave"><span class="ic">Aa</span><span class="tx">Gravação<small>Texto gravado no isqueiro</small></span><span class="st">›</span></button>
     <button class="menuItem" data-act="sensor"><span class="ic">◎</span><span class="tx">Sensor / chacoalhar<small>Abre e fecha a tampinha</small></span><span class="st" id="menuSensorSt">desligado</span></button>
-    <button class="menuItem" data-act="micro"><span class="ic">🎙</span><span class="tx">Microfone / assopro<small>A chama reage ao assopro</small></span><span class="st" id="menuMicroSt">desligado</span></button>
-    <button class="menuItem" data-act="settings"><span class="ic">⚙</span><span class="tx">Configurações<small>Como usar</small></span><span class="st">›</span></button>
+    <button class="menuItem" data-act="micro"><span class="ic"><img data-a="assets/micro-icon-off.webp" alt=""></span><span class="tx">Microfone / assopro<small>A chama reage ao assopro</small></span><span class="st" id="menuMicroSt">desligado</span></button>
+    <button class="menuItem" data-act="settings"><span class="ic"><img data-a="assets/gear-icon.webp" alt=""></span><span class="tx">Configurações<small>Como usar</small></span><span class="st">›</span></button>
     <button class="menuItem" data-act="codes"><span class="ic">#</span><span class="tx">Códigos Zippo<small>Date seu isqueiro</small></span><span class="st">›</span></button>
   </div>
 </div>
@@ -1647,9 +1690,16 @@ const font=()=>FONTS.find(f=>f.id===engraveFontId)||FONTS[2];
    flame tip on screen on shorter phones. Buttons live outside the stage
    (position:fixed) so they stay in their corners at usable size. */
 let DY=0,SCALE=1;
+function physH(){const st=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+  return st?Math.max(innerHeight,screen.height):innerHeight}
 function layout(){
-  SCALE=Math.min(innerWidth/320*1.28,innerHeight/530);
-  const H=innerHeight/SCALE; DY=Math.max(0,H-480);
+  const PH=physH(),BAR=72;
+  const topFloor=Math.max(47,PH-innerHeight);
+  document.documentElement.style.setProperty("--physH",PH+"px");
+  document.documentElement.style.setProperty("--topFloor",topFloor+"px");
+  const avail=PH-BAR-12; /* lighter zone above toolbar, breathing room */
+  SCALE=Math.min(innerWidth/320*1.28,avail/500);
+  const H=avail/SCALE; DY=Math.max(0,H-480);
   const set=(el,y)=>{el.style.top=(DY+y)+"px"};
   ["flameImg","sparkImg","grillGroup","wheelGroup"].forEach(id=>set($(id),0));
   set($("bodyImg"),285); set($("lidScene"),162);
@@ -1958,20 +2008,23 @@ function watchSensor(){
     renderSensorBtn();
   },600);
 }
+let toastTimer=null;
+function toast(msg,ms){const t=$("toast");t.textContent=msg;t.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),ms||3200)}
 function requestMotionOnce(){
-  if(motionAsked)return;motionAsked=true;watchSensor();
+  motionAsked=true;watchSensor();toast("Pedindo permissão do sensor…");
   try{
     if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){
       DeviceMotionEvent.requestPermission().then(r=>{
-        if(r==="granted"){motionGranted=true;sensorDenied=false;sensorOn=true}
-        else{sensorDenied=true;sensorOn=false}
+        if(r==="granted"){motionGranted=true;sensorDenied=false;sensorOn=true;lastMotionTs=performance.now();toast("Sensor ligado — chacoalha pra abrir a tampinha 📱")}
+        else{sensorDenied=true;sensorOn=false;toast("Permissão negada. Ajustes > Safari > Movimento e orientação: ligue e toque de novo",5200)}
         renderSensorBtn();
-      }).catch(()=>{sensorDenied=true;sensorOn=false;renderSensorBtn()});
+      }).catch(()=>{sensorDenied=true;sensorOn=false;toast("Não deu pra pedir a permissão. Ajustes > Safari > Movimento e orientação",5200);renderSensorBtn()});
     }else{
       /* no permission API (desktop/Android): on only when events arrive */
-      sensorOn=true;renderSensorBtn();
+      sensorOn=true;lastMotionTs=performance.now();toast("Sensor ligado — chacoalha pra abrir a tampinha 📱");renderSensorBtn();
     }
-  }catch(e){sensorDenied=true;renderSensorBtn()}
+  }catch(e){sensorDenied=true;toast("Sensor indisponível neste navegador");renderSensorBtn()}
 }
 /* deliberate shake: >=2 direction reversals of strong acceleration inside
    800ms with a hard peak. Pickup/tilt/walking are one-direction or weak
@@ -1987,7 +2040,7 @@ function handleShake(a,now){
   if(shakeVec&&(v.x*shakeVec.x+v.y*shakeVec.y+v.z*shakeVec.z)<-0.35){
     shakeReversals.push(now);
     shakeReversals=shakeReversals.filter(t=>now-t<800);
-    if(shakeReversals.length>=2&&shakePeak>=19){
+    if(shakeReversals.length>=2&&shakePeak>=16){
       shakeArmed=false;lastShake=now;shakeReversals=[];shakePeak=0;shakeVec=null;
       unlockSounds();
       if(lidOpen){if(!locked)setLid(false)}else setLid(true);
@@ -2133,8 +2186,8 @@ $("microBtn").addEventListener("click",()=>setMicro(!microOn));
 $("collectionBtn").addEventListener("click",openCollection);
 $("sensorBtn").addEventListener("click",()=>{
   unlockSounds(); /* same gesture primes the click sounds */
-  if(sensorOn&&performance.now()-lastMotionTs<2500){sensorOn=false;renderSensorBtn();return} /* tap again: shake off */
-  if(motionAsked&&!sensorDenied){sensorOn=true;renderSensorBtn();return} /* already granted: no re-ask */
+  if(sensorOn&&performance.now()-lastMotionTs<2500){sensorOn=false;renderSensorBtn();toast("Sensor desligado");return}
+  if(motionGranted&&!sensorDenied){sensorOn=true;lastMotionTs=performance.now();renderSensorBtn();toast("Sensor ligado — chacoalha pra abrir a tampinha 📱");return}
   requestMotionOnce(); /* synchronous permission request inside the tap */
 });
 
