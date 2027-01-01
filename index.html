@@ -113,7 +113,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 .createHint{color:#999;font-size:13px;margin-top:8px;text-align:center;line-height:1.45}
 
 /* v12: bottom toolbar BELOW lighter, no bolinhas over it (Rodrigo video) */
-:root{--physH:100%;--topFloor:47px;--barH:72px}
+:root{--physH:100%;--topFloor:env(safe-area-inset-top,0px);--barH:calc(72px + env(safe-area-inset-bottom,0px))}
 html,body{height:var(--physH)}
 #stage{height:var(--physH)}
 .screen{height:var(--physH)}
@@ -121,7 +121,7 @@ html,body{height:var(--physH)}
 #menuHead{padding-top:calc(var(--topFloor) + 14px)}
 #menuClose{top:calc(var(--topFloor) + 8px)}
 #lockBtn,#microBtn{position:static}
-#toolbar{position:fixed;left:0;right:0;bottom:0;height:var(--barH);z-index:40;display:flex;align-items:stretch;background:linear-gradient(180deg,#2a2a2a,#0d0d0d 55%,#000);border-top:1px solid #444;box-shadow:0 -6px 18px rgba(0,0,0,.7)}
+#toolbar{position:fixed;left:0;right:0;bottom:0;height:var(--barH);padding-bottom:env(safe-area-inset-bottom,0px);z-index:40;display:flex;align-items:stretch;background:linear-gradient(180deg,#2a2a2a,#0d0d0d 55%,#000);border-top:1px solid #444;box-shadow:0 -6px 18px rgba(0,0,0,.7)}
 #toolbar .iconbtn{position:relative;flex:1;width:auto;height:auto;background:none;border:0;border-radius:0;padding:6px 2px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#bbb;font-size:10.5px;letter-spacing:.4px}
 #toolbar .iconbtn:active{background:rgba(255,255,255,.09)}
 #toolbar .iconbtn img{width:26px;height:26px}
@@ -1690,15 +1690,17 @@ const font=()=>FONTS.find(f=>f.id===engraveFontId)||FONTS[2];
    flame tip on screen on shorter phones. Buttons live outside the stage
    (position:fixed) so they stay in their corners at usable size. */
 let DY=0,SCALE=1;
-function physH(){const st=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
-  return st?Math.max(innerHeight,screen.height):innerHeight}
+/* v13: size from the REAL layout viewport only. screen.height double-counts
+   the status bar when the standalone viewport already starts below it
+   (old home-screen icon + black status bar): stage bottom landed 47px too
+   low, lighter cut behind toolbar, black void on top (Rodrigo 22:45). */
 function layout(){
-  const PH=physH(),BAR=72;
-  const topFloor=Math.max(47,PH-innerHeight);
-  document.documentElement.style.setProperty("--physH",PH+"px");
-  document.documentElement.style.setProperty("--topFloor",topFloor+"px");
-  const avail=PH-BAR-12; /* lighter zone above toolbar, breathing room */
-  SCALE=Math.min(innerWidth/320*1.28,avail/500);
+  const vv=window.visualViewport;
+  const VW=vv?vv.width:innerWidth, VH=vv?vv.height:innerHeight;
+  const BAR=($("toolbar")||{}).offsetHeight||72;
+  document.documentElement.style.setProperty("--physH",VH+"px");
+  const avail=VH-BAR-10; /* lighter zone above toolbar, breathing room */
+  SCALE=Math.min(VW/320*1.28,avail/500);
   const H=avail/SCALE; DY=Math.max(0,H-480);
   const set=(el,y)=>{el.style.top=(DY+y)+"px"};
   ["flameImg","sparkImg","grillGroup","wheelGroup"].forEach(id=>set($(id),0));
@@ -1706,10 +1708,13 @@ function layout(){
   const em=$("engraveMain"); em.style.top=(DY+330)+"px";
   $("stage").style.transformOrigin="0 0";
   $("stage").style.width="320px"; $("stage").style.height=(480+DY)+"px";
-  const tx=(innerWidth-320*SCALE)/2;
+  const tx=(VW-320*SCALE)/2;
   $("stage").style.transform="translate("+tx+"px,0) scale("+SCALE+")";
 }
 addEventListener("resize",layout);
+addEventListener("orientationchange",()=>setTimeout(layout,60));
+if(window.visualViewport)visualViewport.addEventListener("resize",layout);
+[80,350,900].forEach(t=>setTimeout(layout,t)); /* standalone viewport settles late */
 
 /* audio: native elements, one owner, played unmuted inside the gesture */
 /* real MP3 files (assets/snd/*.mp3), native <audio>: blob/data-URI audio
@@ -2015,14 +2020,16 @@ function requestMotionOnce(){
   motionAsked=true;watchSensor();toast("Pedindo permissão do sensor…");
   try{
     if(typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function"){
+      if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function")
+        DeviceOrientationEvent.requestPermission().catch(()=>{});
       DeviceMotionEvent.requestPermission().then(r=>{
-        if(r==="granted"){motionGranted=true;sensorDenied=false;sensorOn=true;lastMotionTs=performance.now();toast("Sensor ligado — chacoalha pra abrir a tampinha 📱")}
+        if(r==="granted"){motionGranted=true;sensorDenied=false;sensorOn=true;lastMotionTs=performance.now();toast("Sensor ligado — gira o celular pro lado ou chacoalha pra abrir a tampinha 📱")}
         else{sensorDenied=true;sensorOn=false;toast("Permissão negada. Ajustes > Safari > Movimento e orientação: ligue e toque de novo",5200)}
         renderSensorBtn();
       }).catch(()=>{sensorDenied=true;sensorOn=false;toast("Não deu pra pedir a permissão. Ajustes > Safari > Movimento e orientação",5200);renderSensorBtn()});
     }else{
       /* no permission API (desktop/Android): on only when events arrive */
-      sensorOn=true;lastMotionTs=performance.now();toast("Sensor ligado — chacoalha pra abrir a tampinha 📱");renderSensorBtn();
+      sensorOn=true;lastMotionTs=performance.now();toast("Sensor ligado — gira o celular pro lado ou chacoalha pra abrir a tampinha 📱");renderSensorBtn();
     }
   }catch(e){sensorDenied=true;toast("Sensor indisponível neste navegador");renderSensorBtn()}
 }
@@ -2040,7 +2047,7 @@ function handleShake(a,now){
   if(shakeVec&&(v.x*shakeVec.x+v.y*shakeVec.y+v.z*shakeVec.z)<-0.35){
     shakeReversals.push(now);
     shakeReversals=shakeReversals.filter(t=>now-t<800);
-    if(shakeReversals.length>=2&&shakePeak>=16){
+    if(shakeReversals.length>=2&&shakePeak>=14){
       shakeArmed=false;lastShake=now;shakeReversals=[];shakePeak=0;shakeVec=null;
       unlockSounds();
       if(lidOpen){if(!locked)setLid(false)}else setLid(true);
@@ -2059,8 +2066,25 @@ addEventListener("devicemotion",e=>{
   if(lit)refreshSet();
   if(e.acceleration&&e.acceleration.x!==null)handleShake(e.acceleration,performance.now());
 });
+/* roll flick (Rodrigo asked): quick sideways roll of the phone toggles
+   the lid — gentler than shake, no iOS Shake-to-Undo conflict. Fast gamma
+   swing through centre with real angular speed; slow tilt never fires. */
+let rollPrev=null,rollPrevT=0,lastRoll=0,rollArmed=true;
+function handleRoll(gamma,now){
+  if(rollPrev===null){rollPrev=gamma;rollPrevT=now;return}
+  const dt=now-rollPrevT; if(dt<8)return;
+  const vel=(gamma-rollPrev)/dt*1000; /* deg/s */
+  if(Math.abs(gamma)<14)rollArmed=true;
+  if(sensorOn&&rollArmed&&now-lastRoll>900&&Math.abs(vel)>260&&Math.abs(gamma)>26){
+    rollArmed=false;lastRoll=now;unlockSounds();
+    if(lidOpen){if(!locked)setLid(false)}else setLid(true);
+  }
+  rollPrev=gamma;rollPrevT=now;
+}
 addEventListener("deviceorientation",e=>{
   if(e.gamma===null)return;
+  lastMotionTs=performance.now();if(motionGranted||motionAsked)sensorOn=true;renderSensorBtn();
+  handleRoll(e.gamma,performance.now());
   if(!("DeviceMotionEvent" in window)){tiltDeg=e.gamma;upsideDown=Math.abs(e.beta)>140;if(lit)refreshSet()}
 });
 
@@ -2187,7 +2211,7 @@ $("collectionBtn").addEventListener("click",openCollection);
 $("sensorBtn").addEventListener("click",()=>{
   unlockSounds(); /* same gesture primes the click sounds */
   if(sensorOn&&performance.now()-lastMotionTs<2500){sensorOn=false;renderSensorBtn();toast("Sensor desligado");return}
-  if(motionGranted&&!sensorDenied){sensorOn=true;lastMotionTs=performance.now();renderSensorBtn();toast("Sensor ligado — chacoalha pra abrir a tampinha 📱");return}
+  if(motionGranted&&!sensorDenied){sensorOn=true;lastMotionTs=performance.now();renderSensorBtn();toast("Sensor ligado — gira o celular pro lado ou chacoalha pra abrir a tampinha 📱");return}
   requestMotionOnce(); /* synchronous permission request inside the tap */
 });
 
@@ -2235,7 +2259,7 @@ function updatePreview(){
   $("delCustom").style.display=l.custom?"block":"none";
   const fb=$("fontBtn");fb.style.display=l.engrave?"block":"none";
   fb.style.left=(cx+pw-40)+"px";fb.style.top=(top+(123+150)*ps)+"px";
-  const ee=$("engraveEdit");ee.style.width=(190*ps)+"px";
+  const ee=engraveEditEl;ee.style.width=(190*ps)+"px";
   ee.style.left=(cx+8*ps)+"px";ee.style.top=(top+160*ps)+"px";
 }
 function openCollection(){previewId=selectedId;$("collection").classList.add("on");buildThumbs();requestAnimationFrame(updatePreview)}
@@ -2248,11 +2272,13 @@ $("setBack").addEventListener("click",()=>$("settings").classList.remove("on"));
 $("codesBanner").addEventListener("click",()=>$("codes").classList.add("on"));
 $("codesBack").addEventListener("click",()=>$("codes").classList.remove("on"));
 $("engraveBox").addEventListener("click",()=>{
-  const ee=$("engraveEdit");ee.value=engraveText;ee.style.display="block";ee.focus();
+  const ee=engraveEditEl;if(!ee.isConnected)$("previewWrap").appendChild(ee);
+  updatePreview();ee.value=engraveText;ee.style.display="block";ee.focus();
 });
-$("engraveEdit").addEventListener("blur",e=>{
+const engraveEditEl=$("engraveEdit");engraveEditEl.remove();
+engraveEditEl.addEventListener("blur",e=>{
   engraveText=e.target.value.trim();store.set("engraveText",engraveText);
-  e.target.style.display="none";updatePreview();applyLighter();
+  e.target.style.display="none";e.target.remove();updatePreview();applyLighter();
 });
 $("fontBtn").addEventListener("click",()=>{
   const fp=$("fontPicker");fp.innerHTML="";
@@ -2332,12 +2358,18 @@ function drawCreate(){
   ctx.fillStyle="#888";ctx.beginPath();ctx.roundRect(-4,368,34,44,8);ctx.fill();
   ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(8,368,4,44);ctx.fillRect(20,368,4,44);
 }
-function openCreate(){$("create").classList.add("on");requestAnimationFrame(drawCreate)}
-$("createBack").addEventListener("click",()=>$("create").classList.remove("on"));
+const createInputEls={};let createInputsHome=null;
+function attachCreateInputs(){const w=$("createWrap");createInputEls.zoomRange&&w.insertBefore(createInputEls.zoomRange,createInputEls.anchor||null);
+  createInputEls.customName&&w.insertBefore(createInputEls.customName,createInputEls.anchor||null);
+  createInputEls.photoInput&&$("create").appendChild(createInputEls.photoInput)}
+function detachCreateInputs(){["zoomRange","customName","photoInput"].forEach(id=>{const el=createInputEls[id];if(el&&el.isConnected)el.remove()})}
+function openCreate(){attachCreateInputs();$("create").classList.add("on");requestAnimationFrame(drawCreate)}
+function closeCreate(){$("create").classList.remove("on");detachCreateInputs()}
+$("createBack").addEventListener("click",closeCreate);
 $("photoInput").addEventListener("change",e=>{
   const f=e.target.files[0];if(!f)return;
   const url=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{editImg=im;editScale=1;editX=0;editY=0;$("zoomRange").value=1;drawCreate()};
+  im.onload=()=>{editImg=im;editScale=1;editX=0;editY=0;createInputEls.zoomRange.value=1;drawCreate()};
   im.src=url;
 });
 $("zoomRange").addEventListener("input",e=>{editScale=+e.target.value;drawCreate()});
@@ -2349,7 +2381,7 @@ $("zoomRange").addEventListener("input",e=>{editScale=+e.target.value;drawCreate
     const k=c.width/c.clientWidth;
     if(pts.size===1){editX+=(e.clientX-prev[0])*k;editY+=(e.clientY-prev[1])*k}
     else if(pts.size===2){const a=[...pts.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);
-      if(lastD)editScale=Math.max(1,Math.min(3,editScale*d/lastD));lastD=d;$("zoomRange").value=editScale}
+      if(lastD)editScale=Math.max(1,Math.min(3,editScale*d/lastD));lastD=d;createInputEls.zoomRange.value=editScale}
     drawCreate();
   });
   const end=e=>{pts.delete(e.pointerId);lastD=0};
@@ -2364,13 +2396,13 @@ function renderCustomPiece(part){
   return c.toDataURL("image/webp",0.88);
 }
 $("saveCustom").addEventListener("click",()=>{
-  if(!editImg){$("photoInput").click();return}
+  if(!editImg){createInputEls.photoInput.click();return}
   const id=1000+Date.now()%100000000;
-  const skin={id,name:$("customName").value.trim()||"Minha skin",body:renderCustomPiece("b"),lid:renderCustomPiece("l")};
+  const skin={id,name:(createInputEls.customName?createInputEls.customName.value.trim():"")||"Minha skin",body:renderCustomPiece("b"),lid:renderCustomPiece("l")};
   customSkins.push(skin);store.set("customSkins",customSkins);
   LIGHTERS.push({id,file:null,name:skin.name,engrave:true,cat:9,hinge:[7,122],shadow:"#000",text:"#fff",bodySrc:skin.body,lidSrc:skin.lid,custom:true});
   selectedId=id;store.set("selectedLighterId",id);applyLighter();
-  $("create").classList.remove("on");
+  closeCreate();
 });
 $("delCustom").addEventListener("click",()=>{
   const l=LIGHTERS.find(x=>x.id===previewId);if(!l||!l.custom)return;
@@ -2379,6 +2411,9 @@ $("delCustom").addEventListener("click",()=>{
   if(selectedId===l.id){selectedId=1;store.set("selectedLighterId",1)}
   previewId=1;buildThumbs();updatePreview();applyLighter();
 });
+["zoomRange","customName","photoInput"].forEach(id=>createInputEls[id]=$(id));
+createInputEls.anchor=$("createWrap").querySelector(".createHint");
+detachCreateInputs();
 window.__zippoCustom={openCreate,drawCreate,setPhoto:im=>{editImg=im;drawCreate()},save:()=>$("saveCustom").click(),
   count:()=>customSkins.length,menu:()=>{$("menuBtn").click()}};
 
