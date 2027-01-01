@@ -26,8 +26,8 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 #wheelImg{left:188px;top:206px;width:59px;height:59px;display:none;will-change:transform;transform-origin:50.31% 50.22%}
 #bodyImg{left:57px;width:206px;height:195px;border-radius:12px}
 #lidScene{left:57px;width:206px;height:130px;z-index:5}
-#lidWrap{position:absolute;inset:0;transform-origin:7px 122px;will-change:transform}
-#lidImg{width:206px;height:130px;display:block}
+#lidWrap{position:absolute;inset:0;transform-origin:7px 115px;will-change:transform}
+#lidImg{width:206px;height:130px;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0,transparent var(--ballClip,4px),#000 calc(var(--ballClip,4px) + 1.5px));mask-image:linear-gradient(to right,transparent 0,transparent var(--ballClip,4px),#000 calc(var(--ballClip,4px) + 1.5px))}
 #engraveMain{position:absolute;left:77px;width:166px;text-align:center;pointer-events:none;white-space:pre-wrap;word-break:break-word;line-height:1.15}
 .iconbtn{position:fixed;width:44px;height:44px;background:none;border:0;padding:8px;cursor:pointer;z-index:30}
 .iconbtn img{width:28px;height:28px;display:block;pointer-events:none}
@@ -56,8 +56,8 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 .navbtn img{width:28px;height:28px;pointer-events:none;transform:scaleX(-1)}
 .navbtn:active{filter:brightness(1.7)}
 #previewWrap{flex:1;position:relative;background-repeat:repeat-x;background-size:auto 340px;background-color:#000;overflow:hidden}
-#prevLid{position:absolute;width:206px;height:130px;transition:opacity .18s ease}
-#prevBody{position:absolute;width:206px;height:195px;border-radius:12px;transition:opacity .18s ease}
+#prevLid{position:absolute;width:206px;height:130px;transition:opacity .18s ease;z-index:2;-webkit-mask-image:linear-gradient(to right,transparent 0,transparent 2%,#000 3%);mask-image:linear-gradient(to right,transparent 0,transparent 2%,#000 3%)} /* v14 lid over body, ball tip */
+#prevBody{position:absolute;width:206px;height:195px;border-radius:12px;transition:opacity .18s ease;z-index:1}
 #prevName{position:absolute;left:0;right:0;text-align:center;font-weight:bold;font-size:17px;text-shadow:0 1px 2px #000}
 #engraveBox{position:absolute;width:166px;text-align:center;cursor:text;white-space:pre-wrap;word-break:break-word;line-height:1.15;min-height:30px}
 #engraveEdit{position:absolute;width:190px;height:64px;display:none;background:rgba(0,0,0,.55);color:#fff;border:1px solid #888;border-radius:8px;font-size:16px;text-align:center;padding:6px;-webkit-user-select:text;user-select:text}
@@ -67,7 +67,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 #thumbs{flex:none;height:104px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;background:#0a0a0a var(--colbg) repeat-x;background-size:auto 100%;border-top:1px solid #333;padding:10px 8px;-webkit-overflow-scrolling:touch;touch-action:pan-x}
 .thumb{display:inline-block;width:52px;height:82px;margin:0 5px;position:relative;cursor:pointer;border-radius:5px;vertical-align:top}
 .thumb img{position:absolute;left:0;width:52px;pointer-events:none;border-radius:4px}
-.thumb .tl{top:0;height:33px}.thumb .tb{top:33px;height:49px}
+.thumb .tl{top:0;height:33px}.thumb .tb{top:31px;height:51px} /* v14 flush */
 .thumb.sel{outline:2px solid #fff;outline-offset:2px}
 .thumb:active{transform:scale(.94)}
 #dots{flex:none;height:18px;text-align:center;background:#0a0a0a}
@@ -152,7 +152,7 @@ html,body{height:var(--physH)}
 #toolbar .iconbtn img{width:24px;height:24px}
 #collectionBtn .skinThumb{width:17px;height:28px}
 #collectionBtn .skinThumb img{width:17px}
-#collectionBtn .skinThumb .stB{top:10px}
+#collectionBtn .skinThumb .stB{top:9px}
 #menuBtn img{width:20px;height:30px;object-fit:contain}
 #sensorBtn svg{width:24px;height:24px}
 #toolbar .blab{display:block;height:auto;background:none;margin:0;font-size:10.5px;line-height:1.15}
@@ -1704,7 +1704,7 @@ function layout(){
   const H=avail/SCALE; DY=Math.max(0,H-480);
   const set=(el,y)=>{el.style.top=(DY+y)+"px"};
   ["flameImg","sparkImg","grillGroup","wheelGroup"].forEach(id=>set($(id),0));
-  set($("bodyImg"),285); set($("lidScene"),162);
+  set($("bodyImg"),285); set($("lidScene"),169); /* v14 flush seat: lid solid edge meets body, transparent tail over body top, hairline seam (Rodrigo ref) */
   const em=$("engraveMain"); em.style.top=(DY+330)+"px";
   $("stage").style.transformOrigin="0 0";
   $("stage").style.width="320px"; $("stage").style.height=(480+DY)+"px";
@@ -1825,6 +1825,9 @@ const LID_OPEN=150;
 let lidAngle=0,lidVel=0,lidRAF=null,lidLastTs=0;
 function renderLid(){
   $("lidWrap").style.transform="rotate("+(-lidAngle).toFixed(2)+"deg)";
+  /* v14: closed only the hinge ball tip peeks (ref); rest of ball revealed
+     progressively over first 35deg, no pop */
+  $("lidImg").style.setProperty("--ballClip",(4*(1-Math.min(Math.max(lidAngle,0),35)/35)).toFixed(2)+"px");
   updateGrill();
 }
 function lidSpring(ts){
@@ -1861,7 +1864,7 @@ function updateGrill(){
   /* grill/wheel sit under the lid and are revealed as it rotates up;
      clip keeps the cam lever from protruding left of the closed lid,
      releasing over the first 45deg of lid travel (mirrored from Space) */
-  const clip=57*(1-Math.min(lidAngle,45)/45);
+  const clip=62*(1-Math.min(Math.max(lidAngle,0),45)/45); /* v14 cam lever fully behind closed lid/body */
   $("grillGroup").style.clipPath="inset(0 0 0 "+clip.toFixed(1)+"px)";
   $("wheelGroup").style.clipPath="inset(0 0 0 "+clip.toFixed(1)+"px)";
   $("grillImg").src=ASSET("assets/grill_noflint.webp");
@@ -2247,10 +2250,10 @@ function updatePreview(){
   pl.style.width=pw+"px";pl.style.height=(130*ps)+"px";
   pb.style.width=pw+"px";pb.style.height=(195*ps)+"px";
   pl.style.left=cx+"px";pl.style.top=top+"px";
-  pb.style.left=cx+"px";pb.style.top=(top+123*ps)+"px";
+  pb.style.left=cx+"px";pb.style.top=(top+116*ps)+"px"; /* v14 flush seam */
   const eb=$("engraveBox"),f=font();
   eb.style.width=(166*ps)+"px";
-  eb.style.left=(cx+20*ps)+"px";eb.style.top=(top+168*ps)+"px";
+  eb.style.left=(cx+20*ps)+"px";eb.style.top=(top+161*ps)+"px";
   eb.style.display=l.engrave?"block":"none";
   eb.textContent=engraveText||"Lighter text engraving here";
   eb.style.fontFamily=f.css;eb.style.fontSize=(f.size*ps)+"px";
@@ -2258,9 +2261,9 @@ function updatePreview(){
   eb.style.textShadow=engraveText?"0 1px 0 "+l.shadow:"none";
   $("delCustom").style.display=l.custom?"block":"none";
   const fb=$("fontBtn");fb.style.display=l.engrave?"block":"none";
-  fb.style.left=(cx+pw-40)+"px";fb.style.top=(top+(123+150)*ps)+"px";
+  fb.style.left=(cx+pw-40)+"px";fb.style.top=(top+(116+150)*ps)+"px";
   const ee=engraveEditEl;ee.style.width=(190*ps)+"px";
-  ee.style.left=(cx+8*ps)+"px";ee.style.top=(top+160*ps)+"px";
+  ee.style.left=(cx+8*ps)+"px";ee.style.top=(top+153*ps)+"px";
 }
 function openCollection(){previewId=selectedId;$("collection").classList.add("on");buildThumbs();requestAnimationFrame(updatePreview)}
 $("colBack").addEventListener("click",()=>{
@@ -2351,12 +2354,12 @@ function drawCreate(){
   const[px,py,pw,ph]=photoRect(c.width,c.height);
   drawPiece(ctx,"l",0,0,c.width,390,editImg,px,py,pw,ph);
   /* seam gap shadow between lid and body */
-  ctx.fillStyle="rgba(0,0,0,.92)";ctx.fillRect(0,384,c.width,14);
-  ctx.fillStyle="rgba(255,255,255,.22)";ctx.fillRect(0,398,c.width,3);
+  ctx.fillStyle="rgba(0,0,0,.92)";ctx.fillRect(0,388,c.width,4); /* v14 hairline seam */
+  ctx.fillStyle="rgba(255,255,255,.22)";ctx.fillRect(0,392,c.width,2);
   drawPiece(ctx,"b",0,390,c.width,585,editImg,px,py,pw,ph);
   /* hinge knuckle */
-  ctx.fillStyle="#888";ctx.beginPath();ctx.roundRect(-4,368,34,44,8);ctx.fill();
-  ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(8,368,4,44);ctx.fillRect(20,368,4,44);
+  ctx.fillStyle="#999";ctx.beginPath();ctx.arc(2,390,13,0,7);ctx.fill(); /* v14 ball tip only */
+  ctx.fillStyle="rgba(255,255,255,.5)";ctx.beginPath();ctx.arc(-1,386,5,0,7);ctx.fill();
 }
 const createInputEls={};let createInputsHome=null;
 function attachCreateInputs(){const w=$("createWrap");createInputEls.zoomRange&&w.insertBefore(createInputEls.zoomRange,createInputEls.anchor||null);
