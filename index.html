@@ -27,7 +27,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 #bodyImg{left:57px;width:206px;height:195px;border-radius:12px}
 #lidScene{left:57px;width:206px;height:130px;z-index:5}
 #lidWrap{position:absolute;inset:0;transform-origin:7px 115px;will-change:transform}
-#lidImg{width:206px;height:130px;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0,transparent var(--ballClip,4px),#000 calc(var(--ballClip,4px) + 1.5px));mask-image:linear-gradient(to right,transparent 0,transparent var(--ballClip,4px),#000 calc(var(--ballClip,4px) + 1.5px))}
+#lidImg{width:206px;height:130px;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0,transparent var(--ballClip,0.8px),#000 calc(var(--ballClip,0.8px) + 1.5px));mask-image:linear-gradient(to right,transparent 0,transparent var(--ballClip,0.8px),#000 calc(var(--ballClip,0.8px) + 1.5px))}
 #engraveMain{position:absolute;left:77px;width:166px;text-align:center;pointer-events:none;white-space:pre-wrap;word-break:break-word;line-height:1.15}
 .iconbtn{position:fixed;width:44px;height:44px;background:none;border:0;padding:8px;cursor:pointer;z-index:30}
 .iconbtn img{width:28px;height:28px;display:block;pointer-events:none}
@@ -56,7 +56,7 @@ html,body{height:100%;background:#000;overflow:hidden;font-family:Helvetica,Aria
 .navbtn img{width:28px;height:28px;pointer-events:none;transform:scaleX(-1)}
 .navbtn:active{filter:brightness(1.7)}
 #previewWrap{flex:1;position:relative;background-repeat:repeat-x;background-size:auto 340px;background-color:#000;overflow:hidden}
-#prevLid{position:absolute;width:206px;height:130px;transition:opacity .18s ease;z-index:2;-webkit-mask-image:linear-gradient(to right,transparent 0,transparent 2%,#000 3%);mask-image:linear-gradient(to right,transparent 0,transparent 2%,#000 3%)} /* v14 lid over body, ball tip */
+#prevLid{position:absolute;width:206px;height:130px;transition:opacity .18s ease;z-index:2;-webkit-mask-image:linear-gradient(to right,transparent 0,transparent 0.4%,#000 1.4%);mask-image:linear-gradient(to right,transparent 0,transparent 0.4%,#000 1.4%)} /* v14 lid over body, ball tip */
 #prevBody{position:absolute;width:206px;height:195px;border-radius:12px;transition:opacity .18s ease;z-index:1}
 #prevName{position:absolute;left:0;right:0;text-align:center;font-weight:bold;font-size:17px;text-shadow:0 1px 2px #000}
 #engraveBox{position:absolute;width:166px;text-align:center;cursor:text;white-space:pre-wrap;word-break:break-word;line-height:1.15;min-height:30px}
@@ -1827,7 +1827,7 @@ function renderLid(){
   $("lidWrap").style.transform="rotate("+(-lidAngle).toFixed(2)+"deg)";
   /* v14: closed only the hinge ball tip peeks (ref); rest of ball revealed
      progressively over first 35deg, no pop */
-  $("lidImg").style.setProperty("--ballClip",(4*(1-Math.min(Math.max(lidAngle,0),35)/35)).toFixed(2)+"px");
+  $("lidImg").style.setProperty("--ballClip",(0.8*(1-Math.min(Math.max(lidAngle,0),35)/35)).toFixed(2)+"px");
   updateGrill();
 }
 function lidSpring(ts){
